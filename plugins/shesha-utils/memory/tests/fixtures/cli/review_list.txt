@@ -1,0 +1,2 @@
+[n-20260106-bbb001] gotcha    Inbox one  (alpha; source: session:s2)
+[n-20260107-bbb002] rule      Inbox two ✓  (beta; source: none)

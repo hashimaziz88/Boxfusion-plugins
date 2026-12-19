@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knowledge Vault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem('shmem-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) { /* file:// storage can throw */ }</script>
+<style>
+:root {
+  --bg:#f6f7f9; --panel:#ffffff; --raised:#ffffff; --panel-2:#fafafa; --line:#e5e7eb; --ink:#1f2937; --ink-2:#374151; --mute:#5b6371;
+  --accent:#ff6600; --accent-btn:#c2410c; --accent-d:#c2410c; --on-accent:#ffffff; --tint:#fff5ec; --focus:#1d4ed8;
+  --blue:#1d4ed8; --good:#15803d; --warn:#b45309; --bad:#b91c1c; --shadow:#ff660018; --scrim:#00000066; --toast-bg:#1f2937; --toast-fg:#ffffff;
+  --c-green-bg:#f0fdf4; --c-green-fg:#15803d; --c-green-bd:#bbf7d0; --c-blue-bg:#eff6ff; --c-blue-fg:#1d4ed8; --c-blue-bd:#bfdbfe;
+  --c-amber-bg:#fffbeb; --c-amber-fg:#92400e; --c-amber-bd:#fde68a; --c-purple-bg:#faf5ff; --c-purple-fg:#6b21a8; --c-purple-bd:#e9d5ff;
+  --c-teal-bg:#f0fdfa; --c-teal-fg:#0f766e; --c-teal-bd:#99f6e4; --c-orange-bg:#fff5ec; --c-orange-fg:#c2410c; --c-orange-bd:#ffd6b8;
+  --c-violet-bg:#f5f3ff; --c-violet-fg:#5b21b6; --c-violet-bd:#ddd6fe; --c-red-bg:#fef2f2; --c-red-fg:#b91c1c; --c-red-bd:#fecaca;
+  --c-gray-bg:#f3f4f6; --c-gray-fg:#374151; --c-gray-bd:#d1d5db;
+  --graph-edge:#d1d5db; --graph-note:#6b7280; --graph-session:#0f766e; --graph-project:#1d4ed8; --graph-module:#ff6600; --graph-label:#1f2937;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  --bg:#0f1115; --panel:#171a21; --raised:#1d212a; --panel-2:#1b1f27; --line:#2a2f3a; --ink:#e5e7eb; --ink-2:#cbd5e1; --mute:#9ca3af;
+  --accent:#ff6600; --accent-btn:#c2410c; --accent-d:#fdba74; --on-accent:#ffffff; --tint:#3b2414; --focus:#93c5fd;
+  --blue:#93c5fd; --good:#86efac; --warn:#fcd34d; --bad:#fca5a5; --shadow:#00000066; --scrim:#000000aa; --toast-bg:#e5e7eb; --toast-fg:#111827;
+  --c-green-bg:#052e16; --c-green-fg:#86efac; --c-green-bd:#166534; --c-blue-bg:#172554; --c-blue-fg:#93c5fd; --c-blue-bd:#1e40af;
+  --c-amber-bg:#2a1f05; --c-amber-fg:#fcd34d; --c-amber-bd:#92400e; --c-purple-bg:#2e1065; --c-purple-fg:#d8b4fe; --c-purple-bd:#6b21a8;
+  --c-teal-bg:#042f2e; --c-teal-fg:#5eead4; --c-teal-bd:#115e59; --c-orange-bg:#3b2414; --c-orange-fg:#fdba74; --c-orange-bd:#9a3412;
+  --c-violet-bg:#2e1065; --c-violet-fg:#c4b5fd; --c-violet-bd:#5b21b6; --c-red-bg:#450a0a; --c-red-fg:#fca5a5; --c-red-bd:#991b1b;
+  --c-gray-bg:#1f2937; --c-gray-fg:#d1d5db; --c-gray-bd:#374151;
+  --graph-edge:#374151; --graph-note:#9ca3af; --graph-session:#5eead4; --graph-project:#93c5fd; --graph-module:#fb923c; --graph-label:#e5e7eb;
+  color-scheme: dark;
+} }
+:root[data-theme=dark] {
+  --bg:#0f1115; --panel:#171a21; --raised:#1d212a; --panel-2:#1b1f27; --line:#2a2f3a; --ink:#e5e7eb; --ink-2:#cbd5e1; --mute:#9ca3af;
+  --accent:#ff6600; --accent-btn:#c2410c; --accent-d:#fdba74; --on-accent:#ffffff; --tint:#3b2414; --focus:#93c5fd;
+  --blue:#93c5fd; --good:#86efac; --warn:#fcd34d; --bad:#fca5a5; --shadow:#00000066; --scrim:#000000aa; --toast-bg:#e5e7eb; --toast-fg:#111827;
+  --c-green-bg:#052e16; --c-green-fg:#86efac; --c-green-bd:#166534; --c-blue-bg:#172554; --c-blue-fg:#93c5fd; --c-blue-bd:#1e40af;
+  --c-amber-bg:#2a1f05; --c-amber-fg:#fcd34d; --c-amber-bd:#92400e; --c-purple-bg:#2e1065; --c-purple-fg:#d8b4fe; --c-purple-bd:#6b21a8;
+  --c-teal-bg:#042f2e; --c-teal-fg:#5eead4; --c-teal-bd:#115e59; --c-orange-bg:#3b2414; --c-orange-fg:#fdba74; --c-orange-bd:#9a3412;
+  --c-violet-bg:#2e1065; --c-violet-fg:#c4b5fd; --c-violet-bd:#5b21b6; --c-red-bg:#450a0a; --c-red-fg:#fca5a5; --c-red-bd:#991b1b;
+  --c-gray-bg:#1f2937; --c-gray-fg:#d1d5db; --c-gray-bd:#374151;
+  --graph-edge:#374151; --graph-note:#9ca3af; --graph-session:#5eead4; --graph-project:#93c5fd; --graph-module:#fb923c; --graph-label:#e5e7eb;
+  color-scheme: dark;
+}
+* { box-sizing:border-box; }
+body { margin:0; font:14px/1.55 -apple-system,"Segoe UI",Inter,Roboto,sans-serif; color:var(--ink); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+#skip { position:absolute; left:8px; top:-60px; z-index:30; background:var(--accent-btn); color:var(--on-accent); border:0; border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; } #skip:focus { top:8px; }
+header { background:var(--panel); border-bottom:1px solid var(--line); padding:0 18px; min-height:54px; display:flex; gap:12px; align-items:center; flex:none; }
+header h1 { font-size:15px; margin:0; font-weight:700; letter-spacing:.01em; display:flex; align-items:center; gap:8px; white-space:nowrap; } header h1 i { width:10px; height:22px; border-radius:3px; background:var(--accent); display:inline-block; }
+header input { flex:1; min-width:0; max-width:560px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--bg); color:var(--ink); }
+header input:focus { border-color:var(--accent-btn); background:var(--raised); }
+header button { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer; font:inherit; }
+header button.on { background:var(--tint); border-color:var(--accent-btn); color:var(--accent-d); }
+#bMenu { display:none; }
+#meta { color:var(--mute); margin-left:auto; font-size:12px; }
+#app { flex:1; display:grid; grid-template-columns:272px 1fr 0; gap:14px; padding:14px; min-height:0; transition:grid-template-columns .15s; }
+#app.with-side { grid-template-columns:272px 1fr 290px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:auto; min-height:0; }
+#side { display:none; padding:14px 16px; font-size:13px; } #app.with-side #side { display:block; }
+#side h3 { margin:16px 0 6px; font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; } #side h3:first-child { margin-top:0; }
+#side a { display:block; color:var(--blue); text-decoration:none; padding:1px 0; }
+#side dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; } #side dt { color:var(--mute); } #side dd { margin:0; word-break:break-word; }
+/* navigation */
+#tree { padding:10px 8px; }
+.nav-h { margin:14px 10px 4px; font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+.nav a { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:8px; color:var(--ink); text-decoration:none; cursor:pointer; }
+.nav a:hover { background:var(--bg); } .nav a.sel { background:var(--tint); color:var(--accent-d); font-weight:600; }
+.nav a em { margin-left:auto; font-style:normal; font-size:12px; color:var(--mute); background:var(--bg); padding:0 7px; border-radius:9px; white-space:nowrap; } .nav a.sel em { background:var(--raised); }
+.nav a em.warn { background:var(--c-amber-bg); color:var(--c-amber-fg); } .nav a em small { opacity:.75; }
+.nav a.zero { opacity:.6; }
+.nav .sub { margin:0 0 4px 14px; border-left:2px solid var(--line); padding-left: 4px; } .nav .sub a { padding:4px 10px; font-size:13px; }
+/* main */
+main { position:relative; } .view { padding:22px 30px 40px; } .view h1 { margin:0 0 4px; font-size:23px; } .view h1:focus { outline:none; } .view h2 { font-size:16px; margin:28px 0 6px; } .view h3 { font-size:14px; margin:20px 0 6px; }
+.crumb { color:var(--mute); font-size:13px; margin-bottom:6px; } .crumb a { color:var(--mute); text-decoration:none; } .crumb a:hover { color:var(--accent-d); }
+.hint { color:var(--mute); margin:2px 0 10px; }
+.tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin:14px 0 14px; } .tabs a { padding:8px 14px; border-radius:8px 8px 0 0; color:var(--mute); text-decoration:none; font-weight:500; border:1px solid transparent; border-bottom:0; margin-bottom:-1px; } .tabs a.sel { color:var(--accent-d); background:var(--raised); border-color:var(--line); border-bottom-color:var(--raised); }
+.tabs a em { font-style:normal; font-size:12px; color:var(--mute); margin-left:4px; } .tabs a.zero { opacity:.6; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin:10px 0 6px; }
+.card { display:block; text-align:left; font:inherit; color:var(--ink); text-decoration:none; background:var(--raised); border:1px solid var(--line); border-radius:12px; padding:12px 16px; cursor:pointer; transition:box-shadow .12s, border-color .12s; } .card:hover { border-color:var(--accent); box-shadow:0 2px 10px var(--shadow); }
+.card b { display:block; font-size:28px; line-height:1.15; } .card span { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+.card.warn b { color:var(--warn); } .card.good b { color:var(--good); } div.card { cursor:default; } div.card:hover { border-color:var(--line); box-shadow:none; }
+.tok { border:1px solid var(--line); border-radius:12px; padding:10px 16px 12px; margin:12px 0; background:var(--panel-2); } .tok h2, .tok h3 { margin:0 0 2px; } .tok .cards { margin:8px 0 4px; } .tok .card b { font-size:22px; }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; } th { color:var(--mute); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.05em; background:var(--panel-2); position:sticky; top:0; }
+tr.click { cursor:pointer; } tr.click:hover td, tr.row-cur td { background:var(--tint); } td a.rl { color:inherit; text-decoration:none; } td a.rl:hover { text-decoration:underline; }
+a { color:var(--blue); } code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:12.5px; } pre { background:var(--bg); padding:10px; border-radius:8px; overflow:auto; }
+.chip { display:inline-block; padding:1px 9px; border-radius:10px; font-size:12px; background:var(--bg); color:var(--mute); margin:0 6px 2px 0; border:1px solid var(--line); }
+a.chip { color:var(--blue); text-decoration:none; background:var(--raised); } a.chip:hover { border-color:var(--accent); color:var(--accent-d); }
+.chip.accepted, .pill.on, .chip.k-feature, .chip.auth-authenticated { background:var(--c-green-bg); color:var(--c-green-fg); border-color:var(--c-green-bd); }
+.chip.inbox, .chip.k-discovery, .chip.auth-permission { background:var(--c-blue-bg); color:var(--c-blue-fg); border-color:var(--c-blue-bd); }
+.chip.gotcha, .chip.k-gotcha, .chip.warn { background:var(--c-amber-bg); color:var(--c-amber-fg); border-color:var(--c-amber-bd); }
+.chip.decision, .chip.k-decision { background:var(--c-purple-bg); color:var(--c-purple-fg); border-color:var(--c-purple-bd); }
+.chip.how-to, .chip.k-refactor, .chip.session { background:var(--c-teal-bg); color:var(--c-teal-fg); border-color:var(--c-teal-bd); }
+.chip.kind-entity { background:var(--c-orange-bg); color:var(--c-orange-fg); border-color:var(--c-orange-bd); } .chip.kind-reflist { background:var(--c-violet-bg); color:var(--c-violet-fg); border-color:var(--c-violet-bd); }
+.chip.k-bugfix, .chip.auth-none { background:var(--c-red-bg); color:var(--c-red-fg); border-color:var(--c-red-bd); } .chip.k-change, .chip.auth-anonymous, .chip.auth-unknown { background:var(--c-gray-bg); color:var(--c-gray-fg); border-color:var(--c-gray-bd); }
+.pill { display:inline-block; padding:0 9px; border-radius:10px; font-size:12px; border:1px solid var(--line); } .pill.off { background:var(--c-gray-bg); color:var(--mute); }
+.tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0 12px; } .tools input { padding:6px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; min-width:min(260px,100%); background:var(--raised); color:var(--ink); } .tools span { color:var(--mute); font-size:12px; }
+.facets { display:flex; flex-wrap:wrap; gap:6px 14px; margin:0 0 10px; } .facets > div { display:flex; flex-wrap:wrap; gap:4px; align-items:center; } .facets b { font-size:11px; color:var(--mute); text-transform:uppercase; letter-spacing:.05em; margin-right:2px; }
+button.facet { border:1px solid var(--line); background:var(--raised); color:var(--ink); border-radius:12px; padding:2px 10px; cursor:pointer; font:inherit; font-size:12px; } button.facet[aria-pressed=true] { background:var(--tint); border-color:var(--accent-btn); color:var(--accent-d); } button.facet em { font-style:normal; color:var(--mute); margin-left:3px; }
+button.copy, button.more { border:1px solid var(--line); background:var(--raised); color:var(--ink); border-radius:6px; padding:1px 9px; cursor:pointer; font:inherit; font-size:12px; margin-right:4px; } button.copy.done { background:var(--c-green-bg); border-color:var(--c-green-bd); color:var(--good); }
+.kv { display:grid; grid-template-columns:150px 1fr; gap:4px 14px; margin:8px 0; } .kv dt { color:var(--mute); } .kv dd { margin:0; }
+.empty { padding:28px 20px; color:var(--mute); text-align:center; } .empty b { display:block; color:var(--ink); margin-bottom:4px; } .empty p { margin:4px 0 8px; }
+/* observations timeline */
+button.kind { border:1px solid var(--line); background:var(--raised); color:var(--ink); border-radius:12px; padding:2px 10px; cursor:pointer; font:inherit; font-size:12px; } button.kind.on { background:var(--tint); border-color:var(--accent-btn); color:var(--accent-d); } button.kind em { font-style:normal; color:var(--mute); margin-left:3px; }
+.tools select { padding:6px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--raised); color:var(--ink); }
+.tl-day { margin:22px 0 8px; font-size:13px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--line); padding-bottom:4px; }
+.tl-sess { border:1px solid var(--line); border-radius:12px; background:var(--raised); margin:10px 0; } .tl-sess > .sh { display:flex; gap:10px; align-items:baseline; padding:9px 14px; border-bottom:1px solid var(--line); background:var(--panel-2); border-radius:12px 12px 0 0; font-size:13px; flex-wrap:wrap; }
+.tl-sess > .sh b { font-weight:600; } .tl-sess > .sh .hint { margin:0; }
+.obs { padding:10px 14px; border-top:1px solid var(--line); } .sh + .obs { border-top:0; } .obs a.t { font-weight:600; color:var(--ink); text-decoration:none; } .obs a.t:hover { color:var(--accent-d); }
+.obs p { margin:3px 0 4px; } .obs ul { margin:2px 0 4px 18px; padding:0; color:var(--ink-2); font-size:13px; } .obs .files code { display:inline-block; margin:2px 6px 0 0; }
+#graph { width:100%; height:100%; display:none; background:var(--panel); border-radius:12px; position:absolute; inset:0; }
+.note-body table { width:auto; } .note-body th, .note-body td { border:1px solid var(--line); }
+a.missing { color:var(--mute); text-decoration:line-through; }
+.erd { width:100%; height:auto; max-width:900px; display:block; margin:6px 0 4px; } .erd rect { fill:var(--raised); stroke:var(--line); } .erd .c rect { stroke:var(--accent); } .erd .ext rect { stroke-dasharray:4 3; }
+.erd text { fill:var(--ink); font:12px -apple-system,"Segoe UI",sans-serif; } .erd text.m { fill:var(--mute); font-size:11px; } .erd text.h { font-weight:700; } .erd path { fill:none; stroke:var(--graph-edge); stroke-width:1.4; }
+.erd a:hover rect, .erd a:focus rect { stroke:var(--accent-btn); } .erd .pill rect { fill:var(--c-violet-bg); stroke:var(--c-violet-bd); } .erd .pill text { fill:var(--c-violet-fg); font-size:11px; } .erd .more text { fill:var(--blue); cursor:pointer; }
+.set-sec { border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin:14px 0; background:var(--raised); } .set-sec h2 { margin:0 0 4px; }
+.set-row { display:grid; grid-template-columns:220px 1fr auto; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line); } .set-row:first-of-type { border-top:0; }
+.set-row .lbl b { display:block; } .set-row .lbl span { color:var(--mute); font-size:12px; }
+.set-row select, .set-row input, .modal input, .addrow input { padding:6px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; min-width:min(220px,100%); background:var(--raised); color:var(--ink); }
+.btn { border:1px solid var(--line); background:var(--raised); color:var(--ink); border-radius:8px; padding:5px 12px; cursor:pointer; font:inherit; } .btn.primary { background:var(--accent-btn); border-color:var(--accent-btn); color:var(--on-accent); } .btn.primary:hover { filter:brightness(.92); }
+.btn.danger { color:var(--bad); border-color:var(--c-red-bd); } .btn:disabled, input:disabled, select:disabled { opacity:.55; cursor:not-allowed; }
+.banner { border-radius:10px; padding:10px 14px; margin:10px 0; } .banner.ro { background:var(--c-amber-bg); border:1px solid var(--c-amber-bd); color:var(--c-amber-fg); } .banner.live { background:var(--c-green-bg); border:1px solid var(--c-green-bd); color:var(--good); }
+.banner.review { background:var(--c-blue-bg); border:1px solid var(--c-blue-bd); color:var(--ink); } .banner.review b { color:var(--c-blue-fg); }
+.termchip { display:inline-flex; gap:6px; align-items:center; padding:2px 6px 2px 10px; border-radius:12px; background:var(--bg); border:1px solid var(--line); margin:0 6px 6px 0; font-size:13px; } .termchip button { border:0; background:none; cursor:pointer; color:var(--mute); font-size:14px; }
+.addrow { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+#toast { position:fixed; right:22px; bottom:22px; padding:10px 16px; border-radius:10px; background:var(--toast-bg); color:var(--toast-fg); display:none; max-width:460px; z-index:20; } #toast.err { background:var(--bad); color:var(--on-accent); }
+.modal-bg { position:fixed; inset:0; background:var(--scrim); display:flex; align-items:center; justify-content:center; z-index:15; } .modal { background:var(--raised); color:var(--ink); border-radius:14px; padding:20px 24px; width:min(640px,92vw); max-height:86vh; overflow:auto; } .modal h2 { margin-top:0; }
+.keys { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; } .keys kbd { font:12px ui-monospace,Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 7px; background:var(--bg); justify-self:start; }
+@media (max-width:1150px) { #app, #app.with-side { grid-template-columns:230px 1fr 0; } #app.with-side #side { display:none; } .view { padding:18px 20px 32px; } }
+@media (max-width:760px) {
+  #app, #app.with-side { grid-template-columns:1fr; padding:8px; } #tree { display:none; } #app.menu #tree { display:block; position:fixed; z-index:12; top:58px; left:8px; right:8px; bottom:8px; }
+  header { padding:6px 10px; gap:8px; flex-wrap:wrap; } header h1 span { display:none; } #bMenu { display:inline-block; } #meta { display:none; }
+  .view { padding:14px 12px 28px; } .kv { grid-template-columns:1fr; } .set-row { grid-template-columns:1fr; } .tools input { min-width:0; width:100%; }
+}
+@media print {
+  header, #tree, #side, .tools, .facets, button, #toast, #skip, .tabs { display:none !important; }
+  body { height:auto; display:block; background:none; } #app, #app.with-side { display:block; padding:0; } main.panel { border:0; overflow:visible; }
+  .view { padding:0; } th { position:static; } tr { break-inside:avoid; } .erd { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<button id="skip" type="button">Skip to content</button>
+<header>
+  <button id="bMenu" type="button" aria-expanded="false" aria-controls="tree">Menu</button>
+  <h1><i></i><span>Knowledge Vault</span></h1>
+  <input id="q" aria-label="Search the vault" placeholder="Search notes, entities, reference lists, jobs, endpoints (press / to focus)" autocomplete="off">
+  <button id="bGraph" type="button">Graph</button>
+  <button id="bTheme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  <span id="meta"></span>
+</header>
+<div id="app">
+  <nav id="tree" class="panel nav" aria-label="Vault"></nav>
+  <main class="panel"><div id="view" class="view" tabindex="-1"></div><canvas id="graph" role="img" aria-label="Graph of notes, projects and modules"></canvas><ul id="graph-links" class="sr-only"></ul></main>
+  <aside id="side" class="panel" aria-label="Details"></aside>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="announce" class="sr-only" aria-live="polite"></div>
+<script src="data.js"></script>
+<script>
+// ==== pure ====
+// String builders and parsers only: no DOM, no globals but the ones declared here. tests/test_viewer_js.py runs this block in node.
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const enc = encodeURIComponent;
+const safeDec = s => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+const shq = v => /^[\w.:@+-]+$/.test(String(v)) ? String(v) : "'" + String(v).replace(/'/g, "''") + "'";
+let linkFor = () => null;  // the page sets this: wikilink title -> href, or null when no note has that title
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+  s = s.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, t, a) => { const h = linkFor(t.trim()); return h ? `<a href="${esc(h)}">${a || esc(t)}</a>` : `<a class="missing">${a || esc(t)}</a>`; });
+  return s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+}
+function render(md) {
+  const lines = String(md || '').split('\n'); let out = '', i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l)) { let b = []; i++; while (i < lines.length && !/^```/.test(lines[i])) b.push(lines[i++]); i++; out += '<pre>' + esc(b.join('\n')) + '</pre>'; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*)/))) { out += `<h${Math.min(m[1].length + 1, 6)}>${inline(m[2])}</h${Math.min(m[1].length + 1, 6)}>`; i++; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i+1] || '')) {
+      const cells = r => r.trim().replace(/^\||\|$/g,'').split('|').map(c => c.trim());
+      out += '<table><tr>' + cells(l).map(c => `<th>${inline(c)}</th>`).join('') + '</tr>'; i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) out += '<tr>' + cells(lines[i++]).map(c => `<td>${inline(c)}</td>`).join('') + '</tr>';
+      out += '</table>'; continue;
+    }
+    if (/^\s*[-*]\s+/.test(l)) { out += '<ul>'; while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) out += `<li>${inline(lines[i++].replace(/^\s*[-*]\s+/, ''))}</li>`; out += '</ul>'; continue; }
+    if (/^\s*\d+\.\s+/.test(l)) { out += '<ol>'; while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) out += `<li>${inline(lines[i++].replace(/^\s*\d+\.\s+/, ''))}</li>`; out += '</ol>'; continue; }
+    if (l.trim() === '') { i++; continue; }
+    let p = []; while (i < lines.length && lines[i].trim() !== '' && !/^(#{1,6}\s|```|\s*[-*]\s|\s*\d+\.\s|\s*\|)/.test(lines[i])) p.push(lines[i++]);
+    out += '<p>' + inline(p.join(' ')) + '</p>';
+  }
+  return out;
+}
+// Rows with a route get a real link in the first cell (keyboard and screen readers); the row click stays for the mouse.
+const table = (head, rows) => rows.length ? '<table><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr>' + rows.map(r => `<tr${r.go ? ` class="click" data-go="${esc(r.go)}"` : ''}>`
+  + r.cells.map((c, i) => `<td>${i === 0 && r.go ? `<a class="rl" href="${esc(r.go)}">${c}</a>` : c}</td>`).join('') + '</tr>').join('') + '</table>' : '';
+// A card for a route is a link; a card for a section of this page is a button (the hash router would read #id as a route).
+const card = (n, label, go, kind) => go && go.startsWith('#') ? `<a class="card ${kind || ''}" href="${esc(go)}"><b>${n}</b><span>${esc(label)}</span></a>`
+  : go ? `<button type="button" class="card ${kind || ''}" data-scroll="${esc(go)}"><b>${n}</b><span>${esc(label)}</span></button>` : `<div class="card ${kind || ''}"><b>${n}</b><span>${esc(label)}</span></div>`;
+const copyBtn = (cmd, label) => `<button type="button" class="copy" data-cmd="${esc(cmd)}" title="${esc(cmd)}">${esc(label)}</button>`;
+const crumbs = parts => '<div class="crumb">' + parts.map(([t, h]) => h ? `<a href="${esc(h)}">${esc(t)}</a>` : esc(t)).join(' / ') + '</div>';
+// An empty list says why it is empty and, when data is missing, the command that fills it.
+function emptyState(o) {
+  return `<div class="empty" role="status"><b>${esc(o.title)}</b>${o.why ? `<p>${o.why}</p>` : ''}${o.cmd ? copyBtn(o.cmd, 'Copy ' + o.cmd) : ''}${o.clear ? `<button type="button" class="more" data-clear="${esc(o.clear)}">Clear filter</button>` : ''}</div>`;
+}
+// One route table: parse() and the view dispatch both read it. ':x' is one segment, ':x?' optional, '*x' the rest.
+const ROUTES = [
+  { name: 'findings', path: 'findings' }, { name: 'notes', path: 'notes' }, { name: 'observations', path: 'observations' },
+  { name: 'settings', path: 'settings' }, { name: 'graph', path: 'graph' }, { name: 'modules', path: 'modules' },
+  { name: 'module', path: 'm/*m' }, { name: 'project', path: 'p/:p/:tab?' }, { name: 'entity', path: 'e/:p/:c' },
+  { name: 'reflist', path: 'r/:p/:n' }, { name: 'note', path: 'n/*id' }, { name: 'search', path: 'search/*q' },
+];
+function matchRoute(rt, parts) {
+  const segs = rt.path.split('/'), out = { v: rt.name };
+  for (let i = 0; i < segs.length; i++) {
+    const s = segs[i];
+    if (s[0] === '*') { const rest = parts.slice(i).join('/'); if (!rest) return null; out[s.slice(1)] = rest; return out; }
+    if (s[0] === ':') { const opt = s.endsWith('?'), k = s.slice(1).replace('?', ''); if (parts[i] == null || parts[i] === '') { if (!opt) return null; out[k] = ''; continue; } out[k] = parts[i]; continue; }
+    if (parts[i] !== s) return null;
+  }
+  return parts.length <= segs.length ? out : null;
+}
+// '#/p/x/entities?q=loan' -> {v:'project', p:'x', tab:'entities', path:'p/x/entities', qs}. A legacy '#<note id>' still opens the note.
+function parseHash(hash, isNoteId) {
+  let raw = String(hash || '').replace(/^#/, ''); const qi = raw.indexOf('?');
+  const qs = new URLSearchParams(qi >= 0 ? raw.slice(qi + 1) : ''); if (qi >= 0) raw = raw.slice(0, qi);
+  const path = raw.replace(/^\//, ''), flat = safeDec(path);
+  if (!flat) return { v: 'findings', path: 'findings', qs };
+  if (isNoteId && isNoteId(flat)) return { v: 'note', id: flat, path: 'n/' + enc(flat), qs };
+  const parts = path.split('/').map(safeDec);
+  for (const rt of ROUTES) { const m = matchRoute(rt, parts); if (m) return Object.assign(m, { path, qs }); }
+  return { v: 'findings', path: 'findings', qs };
+}
+// The one-hop relationship diagram: entities that link here on the left, the fields in the middle, what it links to on the right.
+const ERD_CAP = 15, ERD_FIELDS = 40;
+function erdSvg(p, cls, e, rel, hasEnt) {
+  const W = 900, BW = 220, CW = 250, LX = 10, CX = 325, RX = W - 10 - BW, BH = 26, GAP = 8, RH = 16, TOP = 10;
+  const fields = (e.properties || []).slice(0, ERD_FIELDS), extraFields = (e.properties || []).length - fields.length;
+  const incoming = [], seenIn = new Set(); (rel.from || []).forEach(x => { if (!seenIn.has(x.cls)) { seenIn.add(x.cls); incoming.push(x); } });
+  const out = [], seenOut = new Set();
+  (rel.to || []).forEach(x => { if (!seenOut.has(x.type)) { seenOut.add(x.type); out.push({ type: x.type, prop: x.prop, ext: false }); } });
+  (rel.external || []).forEach(x => { if (!seenOut.has(x.type)) { seenOut.add(x.type); out.push({ type: x.type, prop: x.prop, ext: true }); } });
+  const inShown = incoming.slice(0, ERD_CAP), outShown = out.slice(0, ERD_CAP);
+  const fieldY = name => { const i = fields.findIndex(f => f.name === name); return TOP + 28 + (i < 0 ? -10 : i * RH + 8); };
+  const centreH = 34 + fields.length * RH + (extraFields > 0 ? RH : 0);
+  const reflists = rel.reflists || [], pillsY = TOP + centreH + 14;
+  const colH = n => n * (BH + GAP) + (n ? 0 : 0);
+  const H = Math.max(TOP + centreH + (reflists.length ? 20 + Math.ceil(reflists.length / 2) * 24 : 0), TOP + colH(inShown.length + 1), TOP + colH(outShown.length + 1)) + 16;
+  const box = (x, y, w, label, sub, href, cl) => `<a href="${esc(href)}" class="${cl}"><title>${esc(label + (sub ? ' (' + sub + ')' : ''))}</title><rect x="${x}" y="${y}" width="${w}" height="${BH}" rx="6"></rect>`
+    + `<text x="${x + 8}" y="${y + 17}">${esc(label.length > 26 ? label.slice(0, 25) + '\u2026' : label)}</text></a>`;
+  const curve = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} C${x1 + 50} ${y1}, ${x2 - 50} ${y2}, ${x2} ${y2}"></path>`;
+  let s = `<svg class="erd" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="erd-t"><title id="erd-t">${esc(cls)}: ${incoming.length} entities link here, it links to ${out.length} types</title>`;
+  inShown.forEach((x, i) => { const y = TOP + i * (BH + GAP); s += curve(LX + BW, y + BH / 2, CX, TOP + 14) + box(LX, y, BW, x.cls, 'via ' + x.prop, '#/e/' + enc(p) + '/' + enc(x.cls), 'erd-in'); });
+  if (incoming.length > ERD_CAP) s += `<g class="more" data-scroll="e-from" role="button" tabindex="0"><text x="${LX + 8}" y="${TOP + inShown.length * (BH + GAP) + 16}">+${incoming.length - ERD_CAP} more</text></g>`;
+  outShown.forEach((x, i) => { const y = TOP + i * (BH + GAP);
+    s += curve(CX + CW, fieldY(x.prop), RX, y + BH / 2) + (x.ext ? `<g class="ext erd-out"><title>${esc(x.type)} (not in this dictionary)</title><rect x="${RX}" y="${y}" width="${BW}" height="${BH}" rx="6"></rect><text x="${RX + 8}" y="${y + 17}" class="m">${esc(x.type)}</text></g>`
+      : box(RX, y, BW, x.type, 'via ' + x.prop, hasEnt(x.type) ? '#/e/' + enc(p) + '/' + enc(x.type) : '#/e/' + enc(p) + '/' + enc(x.type), 'erd-out')); });
+  if (out.length > ERD_CAP) s += `<g class="more" data-scroll="e-to" role="button" tabindex="0"><text x="${RX + 8}" y="${TOP + outShown.length * (BH + GAP) + 16}">+${out.length - ERD_CAP} more</text></g>`;
+  s += `<g class="c"><rect x="${CX}" y="${TOP}" width="${CW}" height="${centreH}" rx="8"></rect><text class="h" x="${CX + 10}" y="${TOP + 19}">${esc(cls)}</text>`;
+  const fit = (a, n) => a.length > n ? a.slice(0, Math.max(1, n - 1)) + '\u2026' : a;  // a field line stays inside the box
+  fields.forEach((f, i) => { const name = fit(f.name || '', 30), typ = fit((f.type || '') + (f.collection ? '[]' : ''), Math.max(4, 35 - name.length));
+    s += `<text x="${CX + 10}" y="${TOP + 40 + i * RH}"><title>${esc(f.name + ': ' + (f.type || ''))}</title>${esc(name)}<tspan class="m" dx="4">${esc(typ)}</tspan></text>`; });
+  if (extraFields > 0) s += `<text class="m" x="${CX + 10}" y="${TOP + 40 + fields.length * RH}">+${extraFields} more fields</text>`;
+  s += '</g>';
+  reflists.forEach((r, i) => { const x = CX + (i % 2) * (CW / 2 + 2), y = pillsY + Math.floor(i / 2) * 24;
+    s += `<a href="#/r/${enc(p)}/${enc(r.type)}" class="pill"><title>${esc(r.type)} (via ${esc(r.prop)})</title><rect x="${x}" y="${y}" width="${CW / 2 - 2}" height="20" rx="10"></rect><text x="${x + 8}" y="${y + 14}">${esc(r.type.length > 20 ? r.type.slice(0, 19) + '\u2026' : r.type)}</text></a>`; });
+  return s + '</svg>';
+}
+function entityMarkdown(p, e, rel) {
+  const cell = v => String(v == null ? '' : v).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+  let md = `# ${e.class_name}\n\n` + (e.summary ? e.summary + '\n\n' : '') + `Project: ${p}` + (e.namespace ? ` · Namespace: \`${e.namespace}\`` : '') + (e.base ? ` · Base: \`${e.base}\`` : '') + (e.file ? ` · File: \`${e.file}\`` : '') + '\n\n';
+  md += '| Field | Type | Meaning |\n|---|---|---|\n' + (e.properties || []).map(x => `| ${cell(x.name)} | ${cell((x.type || '') + (x.collection ? '[]' : '') + (x.nullable ? '?' : ''))} | ${cell(x.doc || '')} |`).join('\n') + '\n';
+  const to = (rel.to || []).map(x => `- ${x.type} (via ${x.prop})`), from = (rel.from || []).map(x => `- ${x.cls}.${x.prop}`);
+  md += '\n## Links to\n\n' + (to.join('\n') || '- none') + '\n\n## Linked from\n\n' + (from.join('\n') || '- none') + '\n';
+  return md;
+}
+// ==== end pure ====
+
+const D = window.VAULT_DATA;
+const notes = D.notes;
+notes.forEach(n => { n.links = n.links || []; n.modules = n.modules || []; n.project = n.project || ''; n.source = n.source || ''; n.updated = n.updated || ''; n.created = n.created || ''; });
+const byId = new Map(notes.map(n => [n.id, n])), byTitle = new Map();
+notes.forEach(n => { byTitle.set(n.title.toLowerCase(), n); byTitle.set(n.id.toLowerCase(), n); });
+const back = new Map();
+notes.forEach(n => n.links.forEach(t => { const m = byTitle.get(t.toLowerCase()); if (m && m.id !== n.id) { if (!back.has(m.id)) back.set(m.id, []); back.get(m.id).push(n); } }));
+const DICT = D.dictionary || {}, F = D.findings, PINS = D.pins || [], MODS = D.modules || {}, CODE = D.code || {}, MENTIONS = D.mentions || {}, TOK = D.tokenomics || null;
+const $ = s => document.querySelector(s);
+const isLeanEntity = n => n.type === 'entity' && n.body == null && n.project;  // body dropped: the dictionary has it
+// A module note opens its module page only when the page has one (a pin or an inventory); otherwise the note itself.
+const noteHref = n => isLeanEntity(n) ? `#/e/${enc(n.project)}/${enc(n.title)}` : n.type === 'module' && Object.prototype.hasOwnProperty.call(MODS, n.title) ? `#/m/${enc(n.title)}` : n.type === 'project' ? `#/p/${enc(n.title)}` : `#/n/${enc(n.id)}`;
+linkFor = t => { const n = byTitle.get(t.toLowerCase()); return n ? noteHref(n) : null; };
+
+// ---- indexes, built once ----
+const projects = [...new Set([...Object.keys(DICT), ...Object.keys(CODE), ...notes.map(n => n.project).filter(Boolean), ...PINS.map(p => p.project), ...(D.observations || []).map(o => o.project)])].sort();
+const ent = {}, REL = {}, refUsed = {};
+projects.forEach(p => {
+  const d = DICT[p] || {}; ent[p] = new Map((d.entities || []).map(e => [e.class_name, e])); REL[p] = d.relations || {}; refUsed[p] = {};
+  Object.entries(REL[p]).forEach(([cls, r]) => (r.reflists || []).forEach(x => (refUsed[p][x.type] = refUsed[p][x.type] || []).push({ cls, prop: x.prop })));
+});
+const count = (p, k) => ((DICT[p] || {})[k] || []).length;
+const codeOf = p => CODE[p] || { services: [], permissions: [], roles: [], migrations: [], settings: [], validators: [], entities: {} };
+const endpointCount = p => codeOf(p).services.reduce((a, s) => a + s.endpoints.length, 0);
+const notesByProject = new Map(); notes.forEach(n => { if (n.project) { if (!notesByProject.has(n.project)) notesByProject.set(n.project, []); notesByProject.get(n.project).push(n); } });
+const projNotes = p => (notesByProject.get(p) || []).filter(n => n.kind !== 'catalogue' && n.type !== 'observation');
+const knowledge = notes.filter(n => n.kind === 'knowledge');
+const OBS = D.observations || [], OBS_TYPES = ['discovery', 'decision', 'bugfix', 'feature', 'refactor', 'change', 'gotcha'];
+const projObs = p => OBS.filter(o => o.project === p);
+const drifts = m => ((MODS[m] || {}).versions || []).filter(v => v.version).length > 1;
+const hay = new Map(); const hayOf = n => { let h = hay.get(n.id); if (h == null) { h = (n.title + ' ' + (n.body || '') + ' ' + n.project + ' ' + n.modules.join(' ') + ' ' + n.type).toLowerCase(); hay.set(n.id, h); } return h; };
+const PAGE = 300;
+
+// ---- route state and filters that live in the address ----
+let route = { v: 'findings', path: 'findings', qs: new URLSearchParams() };
+const parse = () => parseHash(location.hash, h => byId.has(h));
+function setParams(obj) {
+  Object.entries(obj).forEach(([k, v]) => { if (v == null || v === '') route.qs.delete(k); else route.qs.set(k, v); });
+  const q = route.qs.toString(), url = '#/' + route.path + (q ? '?' + q : '');
+  try { history.replaceState(null, '', url); } catch (e) { /* a page that refuses replaceState keeps the old address */ }
+}
+// A filter box seeded from the address; typing rewrites the address in place (no history entry per keystroke).
+function filterBox(id, placeholder) { return `<div class="tools"><input id="${id}" aria-label="${esc(placeholder)}" placeholder="${esc(placeholder)}" autocomplete="off"><span id="${id}-n" aria-live="polite"></span></div><div id="${id}-out"></div>`; }
+function bindFilter(id, rows, draw, key) {
+  key = key || 'q'; const box = $('#' + id), out = $('#' + id + '-out'); let limit = PAGE;
+  box.value = route.qs.get(key) || '';
+  const run = () => {
+    const raw = box.value.trim(), t = raw.toLowerCase().split(/\s+/).filter(Boolean); const hit = rows.filter(r => t.every(w => r.hay.includes(w))); const shown = hit.slice(0, limit);
+    out.innerHTML = (draw(shown) || (raw ? emptyState({ title: `No match for "${raw}"`, clear: id }) : emptyState({ title: 'Nothing here yet.' })))
+      + (hit.length > shown.length ? `<p><button type="button" class="more" data-more="${id}">Show ${Math.min(PAGE, hit.length - shown.length)} more</button></p>` : '');
+    $('#' + id + '-n').textContent = hit.length > shown.length ? `${shown.length} of ${hit.length} shown` : `${hit.length} shown`;
+  };
+  box.addEventListener('input', () => { limit = PAGE; setParams({ [key]: box.value.trim() }); run(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.value) { e.stopPropagation(); box.value = ''; setParams({ [key]: '' }); run(); } });
+  out.addEventListener('click', e => { if (e.target.closest(`[data-more="${id}"]`)) { limit += PAGE; run(); } if (e.target.closest(`[data-clear="${id}"]`)) { box.value = ''; setParams({ [key]: '' }); run(); box.focus(); } });
+  run();
+}
+
+// ---- token savings (figures and wording come from the engine's tokenomics) ----
+const CATALOGUE_LEFT_OUT = 'knowledge and worklog notes; config items, entities, projects and modules are left out, since nothing discovered them';
+function tokenBlock(s, title, scope, what) {
+  if (!s || !s.notes) return `<div class="tok"><h2>${esc(title)}</h2><p class="hint">No ${esc(scope)} yet, so nothing to measure.</p></div>`;
+  let h = `<div class="tok"><h2>${esc(title)}</h2><p class="hint">${esc(s.text)}. Counted over ${s.notes} ${esc(scope)}${what ? ': ' + esc(what) : ''}. Discovery cost is what the sessions that produced the notes really spent; reading costs about a quarter of a token per character.</p><div class="cards">`;
+  if (!s.measured) return h + card('~' + s.fmt.read_tokens, 'Tokens to read all', '', '') + card(s.notes, 'Notes counted', '', '') + `</div>${emptyState({ title: 'No discovery cost recorded yet', why: 'Sessions extracted before measuring was added have no figure. Backfill reads their transcripts again; no model call.', cmd: 'shmem tokens backfill' })}</div>`;
+  const saved = s.savings >= 0;
+  h += card('~' + s.fmt.discovery_tokens, 'Took to discover', '', '') + card('~' + s.fmt.read_tokens_measured, 'Takes to read', '', '')
+    + card((saved ? '~' : '-') + s.fmt.savings, saved ? `Saved (${s.percent}%)` : 'No saving', '', saved ? 'good' : 'warn') + card(`${s.measured}/${s.notes}`, 'Notes measured', '', '');
+  return h + '</div></div>';
+}
+
+// ---- navigation ----
+function projTabs(p) {
+  const c = codeOf(p), ec = count(p, 'entities');
+  return [['', 'Overview', null], ['entities', 'Entities', ec], ['reflists', 'Reference lists', count(p, 'reflists')], ['jobs', 'Jobs', count(p, 'jobs')],
+    ['modules', 'Modules', PINS.filter(x => x.project === p).length], ['api', 'API', endpointCount(p) || c.services.length], ['permissions', 'Permissions', c.permissions.length + c.roles.length],
+    ['migrations', 'Migrations', c.migrations.length], ['notes', 'Notes', projNotes(p).length], ['observations', 'Observations', projObs(p).length]]
+    .filter(([k, , n]) => !['api', 'permissions', 'migrations'].includes(k) || n > 0);  // code tabs only when the source facts exist
+}
+function buildNav() {
+  const inboxN = notes.filter(n => n.status === 'inbox').length, nonCat = notes.filter(n => n.kind !== 'catalogue').length;
+  const a = (href, label, on, em, cls) => `<a href="${href}" class="${on ? 'sel' : ''} ${cls || ''}"${on ? ' aria-current="page"' : ''}>${label}${em != null ? `<em>${em}</em>` : ''}</a>`;
+  let h = '<div class="nav-h">Overview</div>' + a('#/findings', 'Findings', route.v === 'findings', null).replace('</a>', `<em class="${inboxN ? 'warn' : ''}">${inboxN}</em></a>`);
+  h += a('#/notes', 'All notes', route.v === 'notes', `${knowledge.length} <small title="all notes, catalogue included">/ ${notes.length}</small>`);
+  h += a('#/observations', 'Observations', route.v === 'observations', OBS.length) + a('#/modules', 'Modules', route.v === 'modules' || route.v === 'module', Object.keys(MODS).length) + a('#/settings', 'Settings', route.v === 'settings');
+  h += '<div class="nav-h">Projects</div>';
+  projects.forEach(p => {
+    const open = route.p === p;
+    h += a(`#/p/${enc(p)}`, esc(p), open && !route.tab && route.v === 'project', count(p, 'entities'));
+    if (open) h += '<div class="sub">' + projTabs(p).slice(1).map(([k, label, n]) => a(`#/p/${enc(p)}/${k}`, label, route.tab === k, n, n ? '' : 'zero')).join('') + '</div>';
+  });
+  $('#tree').innerHTML = h;
+  $('#bGraph').classList.toggle('on', route.v === 'graph'); $('#bGraph').setAttribute('aria-pressed', route.v === 'graph');
+}
+function setView(html, side) {
+  $('#graph').style.display = 'none'; $('#graph-links').innerHTML = ''; $('#view').style.display = 'block'; $('#view').innerHTML = html;
+  $('#app').classList.toggle('with-side', !!side); if (side) $('#side').innerHTML = side;
+  $('#view').parentElement.scrollTop = 0;
+}
+
+// ---- views ----
+function vFindings() {
+  if (!F) return setView('<h1>Findings</h1>' + emptyState({ title: 'No findings in this build.', why: 'Rebuild the page.', cmd: 'shmem view' }));
+  const inb = F.inbox, rk = F.overwrite_risks, dr = F.version_drift, sh = F.sharing, ex = F.extraction, on = sh.projects.filter(p => p.on).length, gaps = F.code_authorize_gaps || { total: 0, anonymous: 0, rows: [] };
+  let h = '<h1>Findings</h1><p class="hint">What needs a person. Nothing here changes the vault: each item shows the command to run in a terminal. Rebuilt ' + esc(D.generated) + '.</p>';
+  h += '<div class="cards">' + card(inb.length, 'Inbox to review', 'f-inbox', inb.length ? 'warn' : 'good') + card(rk.total, 'Overwrite risks', 'f-risks', rk.total ? 'warn' : 'good')
+    + card(dr.length, 'Modules on mixed versions', 'f-drift', dr.length ? 'warn' : 'good') + card(`${on}/${sh.projects.length}`, 'Projects shared with the Hub', 'f-share') + card(ex.queued, 'Sessions queued', 'f-extract', ex.queued ? 'warn' : 'good')
+    + (gaps.total || gaps.anonymous ? card(gaps.total, 'Endpoints with no authorize', 'f-gaps', gaps.total ? 'warn' : 'good') : '') + '</div>';
+  h += tokenBlock(TOK && TOK.overall, 'Token savings', 'notes', CATALOGUE_LEFT_OUT)
+    + (F.tokens && F.tokens.unmeasured_sessions ? `<p class="hint">${F.tokens.unmeasured_sessions} extracted session(s) have no measurement. ${copyBtn('shmem tokens backfill', 'Copy backfill command')}</p>` : '');
+  h += '<h2 id="f-inbox">Inbox: notes waiting for review</h2><p class="hint">Accept files the note in the right folder; reject moves it to .trash/rejected. A note needs a source to be accepted.</p>'
+    + (table(['Note', 'Type', 'Project', 'Source', 'Act'], inb.slice(0, 200).map(n => ({ cells: [`<a href="#/n/${enc(n.id)}">${esc(n.title)}</a>`, `<span class="chip ${esc(n.type)}">${esc(n.type)}</span>`, esc(n.project || '-'), esc(n.source || 'none'), copyBtn(n.accept, 'Copy accept') + copyBtn(n.reject, 'Copy reject')] })))
+      || emptyState({ title: 'Nothing waiting.', why: 'Every extracted note has been reviewed.' }));
+  h += `<h2 id="f-risks">Overwrite risks (${rk.total})</h2><p class="hint">Config items written into another module, or shipped by more than one package: importing the package can replace what a project customised. Showing ${rk.shown} of ${rk.total}; each module page lists its own.</p>`
+    + (table(['Item', 'Type', 'Shipped by', 'Written into', 'Why'], rk.rows.map(r => ({ cells: [esc(r.name), esc(r.item_type), `<a href="#/m/${enc(r.module)}">${esc(r.package_id + ' ' + r.package_version)}</a>`, r.written_into ? `<a href="#/m/${enc(r.written_into)}">${esc(r.written_into)}</a>` : '', esc((r.risk_note || '').slice(0, 160))] })))
+      || emptyState({ title: 'No overwrite risks.', why: 'Nothing read so far writes into another module. Package inventories come from the package refresh.', cmd: 'shmem packages refresh' }));
+  h += '<h2 id="f-drift">Modules on different versions across projects</h2><p class="hint">Upgrading one project changes which package version it pulls; these are the places projects disagree.</p>'
+    + (table(['Module', 'Versions (projects)'], dr.map(d => ({ go: `#/m/${enc(d.module)}`, cells: [esc(d.module), d.versions.map(v => `<code>${esc(v.version)}</code> ${esc(v.projects.join(', '))}`).join('<br>')] }))) || emptyState({ title: 'Every project agrees.', why: 'No module is pinned at two versions.' }));
+  h += '<h2 id="f-share">Sharing with the Hub</h2><p class="hint">Off unless you opt a project in. Opt in with <code>shmem share on &lt;project&gt;</code> (it shows what would be shared and asks for your yes); opt out with <code>shmem share off &lt;project&gt;</code>. "To double-check" are notes with digits, addresses or paths that a deny-list cannot recognise.</p>'
+    + table(['Project', 'Sharing', 'Notes shareable', 'Held back', 'To double-check', 'Act'], sh.projects.map(p => ({ cells: [esc(p.project), `<span class="pill ${p.on ? 'on' : 'off'}">${p.on ? 'on' : 'off'}</span>`, p.shareable, p.held_back, p.double_check_total, p.on ? copyBtn('shmem share off ' + shq(p.project), 'Copy opt-out') : copyBtn('shmem share on ' + shq(p.project), 'Copy opt-in')] })))
+    + sh.requests.map(r => `<p class="hint">The Hub asked to opt in <b>${esc(r.project)}</b>. Only you can confirm: ${copyBtn('shmem share on ' + shq(r.project), 'Copy command')}</p>`).join('');
+  if (gaps.total || gaps.anonymous) h += `<h2 id="f-gaps">Code authorization (${gaps.total})</h2><p class="hint">Endpoints with ${esc(gaps.label)}. A lead to check against the running backend, not a verdict. ${gaps.anonymous} endpoint(s) are marked [AbpAllowAnonymous] on purpose. Showing ${gaps.shown} of ${gaps.total}.</p>`
+    + table(['Endpoint', 'Service', 'Project'], gaps.rows.map(r => ({ go: `#/p/${enc(r.project)}/api?q=${enc(r.service)}`, cells: [`<b>${esc(r.endpoint)}</b>`, esc(r.service), esc(r.project)] })));
+  h += '<h2 id="f-extract">Extraction</h2>' + (ex.queued ? `<p>${ex.queued} session(s) waiting for extraction. ${copyBtn('shmem extract --catch-up', 'Copy catch-up command')}</p>`
+      + table(['Session', 'Project', 'Queued'], (ex.sessions || []).map(s => ({ cells: [`<code>${esc(s.sid)}</code>`, s.project ? `<a href="#/p/${enc(s.project)}">${esc(s.project)}</a>` : '-', esc((s.queued_at || '').replace('T', ' '))] }))) : '<p>No session is waiting for extraction.</p>')
+    + (ex.last_session ? `<p>Last session note: <a href="#/n/${enc(ex.last_session.id)}">${esc(ex.last_session.title)}</a> (${esc(ex.last_session.updated)}).</p>` : '<p class="hint">No session note yet.</p>');
+  setView(h, '<h3>How to act</h3><p>Findings are read-only here. Use the buttons to copy a command, then paste it in a terminal.</p><h3>Handy</h3><code>shmem findings</code><br><code>shmem review list</code><br><code>shmem share status</code><br><code>shmem tokens</code><br><code>shmem doctor</code>');
+}
+function noDictionary(p) {
+  return emptyState({ title: `No data dictionary for ${p} yet.`, why: 'Entities, reference lists and jobs come from the project-dictionary skill run in the project, then the migration that imports its files.', cmd: 'shmem migrate' });
+}
+function vProject(p, tab) {
+  const ec = count(p, 'entities'), rc = count(p, 'reflists'), jc = count(p, 'jobs'), mods = PINS.filter(x => x.project === p), pn = projNotes(p), c = codeOf(p), hasDict = !!DICT[p];
+  let h = crumbs([['Projects', '#/findings'], [p]]) + `<h1 tabindex="-1">${esc(p)}</h1><div class="tabs" role="navigation" aria-label="${esc(p)} sections">` + projTabs(p).map(([k, l, n]) => `<a href="#/p/${enc(p)}${k ? '/' + k : ''}" class="${(tab || '') === k ? 'sel' : ''}${n === 0 ? ' zero' : ''}"${(tab || '') === k ? ' aria-current="page"' : ''}>${l}${n != null ? `<em>${n}</em>` : ''}</a>`).join('') + '</div>';
+  if (!tab) {
+    const sh = F && F.sharing.projects.find(x => x.project === p), shesha = (mods.find(m => m.module === 'Shesha') || {}).version;
+    const kn = pn.filter(n => n.kind === 'knowledge'), accepted = kn.filter(n => n.status === 'accepted').length, inbox = kn.filter(n => n.status === 'inbox').length;
+    h += '<div class="cards">' + (hasDict ? card(ec, 'Entities', `#/p/${enc(p)}/entities`) + card(rc, 'Reference lists', `#/p/${enc(p)}/reflists`) + card(jc, 'Jobs', `#/p/${enc(p)}/jobs`) : '')
+      + card(mods.length, 'Modules', `#/p/${enc(p)}/modules`) + (c.services.length ? card(endpointCount(p), 'Endpoints', `#/p/${enc(p)}/api`) : '') + card(accepted, 'Accepted notes', `#/p/${enc(p)}/notes?status=accepted`)
+      + card(inbox, 'In inbox', `#/p/${enc(p)}/notes?status=inbox`, inbox ? 'warn' : 'good') + card(projObs(p).length, 'Observations', `#/p/${enc(p)}/observations`) + '</div>';
+    if (!hasDict) h += noDictionary(p);
+    h += '<dl class="kv">' + (shesha ? `<dt>Shesha version</dt><dd><code>${esc(shesha)}</code></dd>` : '') + (sh ? `<dt>Hub sharing</dt><dd><span class="pill ${sh.on ? 'on' : 'off'}">${sh.on ? 'on' : 'off'}</span> ${sh.on ? copyBtn('shmem share off ' + shq(p), 'Copy opt-out') : copyBtn('shmem share on ' + shq(p), 'Copy opt-in')}</dd>` : '') + '</dl>';
+    h += tokenBlock(TOK && TOK.projects[p], 'Token savings', 'notes in this project', CATALOGUE_LEFT_OUT);
+    const recent = kn.slice().sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 8);
+    h += '<h2>Recent notes</h2>' + (table(['Note', 'Type', 'Status', 'Updated'], recent.map(n => ({ go: noteHref(n), cells: [esc(n.title), `<span class="chip ${esc(n.type)}">${esc(n.type)}</span>`, `<span class="chip ${esc(n.status)}">${esc(n.status)}</span>`, esc(n.updated.slice(0, 10))] })))
+      || emptyState({ title: 'No notes yet.', why: 'Notes arrive from session extraction when memory is on, or from <code>shmem write</code>.' }));
+    const pnote = notes.find(n => n.type === 'project' && n.title === p);
+    return setView(h, pnote ? `<h3>Vault note</h3><a href="#/n/${enc(pnote.id)}">Open the project note</a>` : '');
+  }
+  if (tab === 'entities') {
+    if (!hasDict) return setView(h + noDictionary(p));
+    const rows = [...ent[p].values()].sort((a, b) => a.class_name.localeCompare(b.class_name)).map(e => ({ e, hay: (e.class_name + ' ' + e.namespace + ' ' + (e.summary || '') + ' ' + (e.properties || []).map(x => x.name + ' ' + x.type).join(' ')).toLowerCase() }));
+    setView(h + filterBox('ef', 'Filter entities by name, namespace, field or type'));
+    return bindFilter('ef', rows, shown => table(['Entity', 'Namespace', 'Fields', 'Links to', 'Linked from'], shown.map(({ e }) => { const r = REL[p][e.class_name] || {}; return { go: `#/e/${enc(p)}/${enc(e.class_name)}`,
+      cells: [`<b>${esc(e.class_name)}</b>`, esc(e.namespace), (e.properties || []).length, new Set((r.to || []).map(x => x.type)).size, new Set((r.from || []).map(x => x.cls)).size] }; })));
+  }
+  if (tab === 'reflists') {
+    if (!hasDict) return setView(h + noDictionary(p));
+    const list = (DICT[p] || {}).reflists || [], rows = list.slice().sort((a, b) => a.name.localeCompare(b.name)).map(r => ({ r, hay: (r.name + ' ' + r.listName + ' ' + r.items.map(i => i.name + ' ' + i.label).join(' ')).toLowerCase() }));
+    setView(h + filterBox('rf', 'Filter reference lists by name or item'));
+    return bindFilter('rf', rows, shown => table(['Reference list', 'List name', 'Items', 'Used by'], shown.map(({ r }) => ({ go: `#/r/${enc(p)}/${enc(r.name)}`, cells: [`<b>${esc(r.name)}</b>`, esc(r.listName), r.items.length, (refUsed[p][r.name] || []).length] }))));
+  }
+  if (tab === 'jobs') {
+    const jobs = (DICT[p] || {}).jobs || [];
+    h += (table(['Job', 'Kind', 'Schedule', 'What it does', 'Entities touched'], jobs.map(j => ({ cells: [`<b>${esc(j.name)}</b><br><span class="hint">${esc(j.file)}</span>`, esc(j.kind), esc(j.schedule || j.cron || ''), esc(j.summary || ''), (j.entities || []).map(c => ent[p].has(c) ? `<a class="chip" href="#/e/${enc(p)}/${enc(c)}">${esc(c)}</a>` : `<span class="chip">${esc(c)}</span>`).join('')] })))
+      || (hasDict ? emptyState({ title: 'No jobs found.', why: 'The data dictionary lists no scheduled or background jobs for this project.' }) : noDictionary(p)));
+    return setView(h);
+  }
+  if (tab === 'modules') {
+    h += (table(['Module', 'Package', 'Version', 'Config items', 'Overwrite risks'], mods.map(m => { const md = MODS[m.module] || {}, items = (md.inventory || []).filter(i => i.package_version === m.version).reduce((a, i) => a + i.n, 0);
+      return { go: `#/m/${enc(m.module)}`, cells: [`<b>${esc(m.module)}</b>`, esc(m.package_id), `<code>${esc(m.version)}</code>${drifts(m.module) ? ' <span class="chip gotcha" title="Other projects use a different version">mixed versions</span>' : ''}${(md.unread_versions || []).includes(m.version) ? ' <span class="chip warn" title="No inventory read at this version">not read</span>' : ''}`, items || '-', md.risk_total ? `<b style="color:var(--warn)">${md.risk_total}</b>` : '-'] }; }))
+      || emptyState({ title: 'No module links recorded.', why: 'Module pins come from reading the project\'s packages.', cmd: 'shmem packages refresh' }));
+    return setView(h);
+  }
+  if (tab === 'api') {
+    const rows = c.services.map(s => ({ s, hay: (s.name + ' ' + s.summary + ' ' + s.entities.join(' ') + ' ' + s.endpoints.map(e => e.name + ' ' + e.route + ' ' + e.http + ' ' + e.perms.join(' ')).join(' ')).toLowerCase() }));
+    setView(h + '<p class="hint">From the code (<code>shmem source refresh</code>). A route is "derived" when it follows the ABP convention and "unresolved" when the extractor could not work it out. The authorize chip is what the code declares; runtime permission settings may still restrict an endpoint.</p>' + filterBox('af', 'Filter services and endpoints by name, route, entity or permission'));
+    return bindFilter('af', rows, shown => shown.map(({ s }) => `<h3 id="svc-${esc(s.name)}">${esc(s.name)} ${authChip(s)}</h3>` + (s.summary ? `<p class="hint">${esc(s.summary)}</p>` : '') + `<p class="hint">${esc(s.file)}${s.entities.length ? ' &middot; uses ' + s.entities.map(x => ent[p].has(x) ? `<a href="#/e/${enc(p)}/${enc(x)}">${esc(x)}</a>` : esc(x)).join(', ') : ''}</p>`
+      + (table(['Verb', 'Endpoint', 'Route', 'Authorize', 'Returns'], s.endpoints.map(e => ({ cells: [`<code>${esc(e.http || '?')}</code>`, `<b>${esc(e.name)}</b>${e.params.length ? `<br><span class="hint">${esc(e.params.join(', '))}</span>` : ''}${e.summary ? `<br><span class="hint">${esc(e.summary)}</span>` : ''}`,
+        `<code>${esc(e.route)}</code>${e.route_source === 'convention' ? ' <span class="chip">derived</span>' : e.route_source === 'unresolved' || !e.route ? ' <span class="chip warn">unresolved</span>' : ''}`, authChip(e), esc(e.returns)] }))) || '<p class="hint">No endpoints.</p>')).join(''));
+  }
+  if (tab === 'permissions') {
+    h += '<p class="hint">Declared in code and shipped as configuration, with the endpoints that require each one.</p>' + (table(['Permission', 'Label', 'Description', 'Declared in', 'Required by'], c.permissions.map(x => ({ cells: [`<b>${esc(x.name)}</b>${x.parent ? `<br><span class="hint">under ${esc(x.parent)}</span>` : ''}`, esc(x.label), esc(x.description), x.sources.map(s => `<span class="chip">${esc(s)}</span>`).join(''), x.required_by.map(r => `<code>${esc(r)}</code>`).join(' ') || '-'] })))
+      || emptyState({ title: 'No permissions declared.' }));
+    if (c.roles.length) h += `<h2>Roles (${c.roles.length})</h2>` + table(['Role', 'Summary'], c.roles.map(r => ({ cells: [`<b>${esc(r.name)}</b>`, esc(r.summary)] })));
+    return setView(h);
+  }
+  if (tab === 'migrations') {
+    const rows = c.migrations.map(m => ({ m, hay: (m.name + ' ' + m.number + ' ' + m.summary + ' ' + m.work_items.join(' ')).toLowerCase() }));
+    setView(h + '<p class="hint">Newest first.</p>' + filterBox('mf', 'Filter migrations by number, summary or work item'));
+    return bindFilter('mf', rows, shown => table(['Migration', 'What it does', 'Work items', 'Changes'], shown.map(({ m }) => ({ cells: [`<b>${esc(m.name)}</b>`, esc(m.summary), m.work_items.map(w => `<span class="chip">${esc(w)}</span>`).join(''), Object.entries(m.ops).map(([k, v]) => `${esc(k.replace(/_/g, ' '))}: ${esc(Array.isArray(v) ? v.join(', ') : v)}`).join('<br>')] }))));
+  }
+  if (tab === 'notes') return vNotes(p, h);
+  if (tab === 'observations') return vObservations(p, h);
+  setView(h + emptyState({ title: 'No such section.' }));
+}
+// The extractor's states: none, authenticated, permission (with the names it could resolve), anonymous, unknown (the base class is outside the scan).
+const authChip = x => !x.auth ? '' : (x.auth === 'permission' ? `<span class="chip auth-permission" title="requires">${esc((x.perms || []).join(', ') || 'permission')}</span>` : `<span class="chip auth-${esc(x.auth)}">${esc(x.auth)}</span>`)
+  + ((x.unresolved || []).length ? ` <span class="chip warn" title="${esc(x.unresolved.join('; '))}">unresolved</span>` : '');
+function vModules() {
+  const names = Object.keys(MODS);
+  let h = crumbs([['Modules']]) + '<h1 tabindex="-1">Modules</h1><p class="hint">Every module a project pins, with the versions in use and what the package inventory read.</p>';
+  const rows = names.map(m => { const md = MODS[m]; return { m, md, hay: (m + ' ' + md.versions.map(v => v.version + ' ' + v.projects.join(' ')).join(' ')).toLowerCase() }; });
+  setView(h + filterBox('mdf', 'Filter modules by name, version or project'));
+  bindFilter('mdf', rows, shown => table(['Module', 'Projects', 'Versions', 'Items', 'Overwrite risks'], shown.map(({ m, md }) => ({ go: `#/m/${enc(m)}`,
+    cells: [`<b>${esc(m)}</b>`, md.versions.reduce((a, v) => a + v.projects.length, 0), md.versions.map(v => `<code>${esc(v.version || '?')}</code>`).join(' ') + (drifts(m) ? ' <span class="chip gotcha">drift</span>' : ''), md.inventory.reduce((a, i) => a + i.n, 0) || '-', md.risk_total || '-'] }))));
+}
+function vModule(m) {
+  const md = Object.prototype.hasOwnProperty.call(MODS, m) ? MODS[m] : null;
+  if (!md) { const mn = notes.find(n => n.type === 'module' && n.title === m); if (mn) return location.replace('#/n/' + enc(mn.id)); }
+  if (!md) return setView(crumbs([['Modules', '#/modules'], [m]]) + emptyState({ title: `No module called ${m}.`, why: 'Modules come from project pins and package inventories.', cmd: 'shmem packages refresh' }));
+  let h = crumbs([['Modules', '#/modules'], [m]]) + `<h1 tabindex="-1">${esc(m)}</h1>`;
+  h += '<h2>Used by</h2>' + (table(['Project', 'Version', 'Package'], md.versions.flatMap(v => v.projects.map(p => ({ go: `#/p/${enc(p)}/modules`, cells: [esc(p), `<code>${esc(v.version)}</code>`, esc(v.package_ids.join(', '))] })))) || '<p class="hint">No project pins this module.</p>');
+  h += '<h2>What it ships</h2>';
+  if (md.unread_versions.length) h += `<div class="banner ro">Inventory read at ${md.inventory_versions.map(v => '<code>' + esc(v) + '</code>').join(', ') || 'no version'}; ${md.versions.filter(v => md.unread_versions.includes(v.version)).map(v => esc(v.projects.join(', ')) + ' pins <code>' + esc(v.version) + '</code>').join('; ')}, not read. Counts below describe the versions that were read. ${copyBtn('shmem packages refresh', 'Copy refresh command')}</div>`;
+  h += table(['Package version', 'Item type', 'Items', 'Overwrite risks'], md.inventory.map(i => ({ cells: [`<code>${esc(i.package_version)}</code>`, esc(i.item_type), i.n, i.risk || '-'] }))) || emptyState({ title: 'No inventory read for this module.', cmd: 'shmem packages refresh' });
+  h += `<h2>Overwrite risks (${md.risk_total})</h2>` + (table(['Item', 'Type', 'Shipped by', 'Written into', 'Why'], md.risks.map(r => ({ cells: [esc(r.name), esc(r.item_type), r.module === m ? esc(r.package_id + ' ' + r.package_version) : `<a href="#/m/${enc(r.module)}">${esc(r.module)}</a>`, r.written_into === m ? esc(m) : `<a href="#/m/${enc(r.written_into)}">${esc(r.written_into)}</a>`, esc(r.risk_note)] })))
+    || '<p class="hint">None shipped by this module or written into it.</p>');
+  const mn = knowledge.filter(n => n.modules.includes(m));
+  h += `<h2>Notes (${mn.length})</h2>` + (table(['Note', 'Type', 'Status'], mn.map(n => ({ go: noteHref(n), cells: [esc(n.title), `<span class="chip ${esc(n.type)}">${esc(n.type)}</span>`, `<span class="chip ${esc(n.status)}">${esc(n.status)}</span>`] }))) || '<p class="hint">No knowledge note names this module.</p>');
+  const mnote = notes.find(n => n.type === 'module' && n.title === m);
+  setView(h, mnote ? `<h3>Vault note</h3><a href="#/n/${enc(mnote.id)}">Open the generated note</a>` : '');
+}
+function vEntity(p, cls) {
+  const e = (ent[p] || new Map()).get(cls); if (!e) return setView(crumbs([[p, `#/p/${enc(p)}`], [cls]]) + emptyState({ title: `No entity ${cls} in ${p}.`, why: 'It may come from a framework module, or the data dictionary is older than the code.' }));
+  const rel = REL[p][cls] || { to: [], from: [], reflists: [], external: [] }, cc = codeOf(p).entities[cls], hasEnt = c => ent[p].has(c);
+  const chip = c => hasEnt(c) ? `<a class="chip" href="#/e/${enc(p)}/${enc(c)}">${esc(c)}</a>` : `<span class="chip">${esc(c)}</span>`;
+  const typeCell = x => x.kind === 'entity' && hasEnt(x.type) ? `<a class="chip kind-entity" href="#/e/${enc(p)}/${enc(x.type)}">${esc(x.type)}${x.collection ? ' []' : ''}</a>`
+    : x.kind === 'reflist' ? `<a class="chip kind-reflist" href="#/r/${enc(p)}/${enc(x.type)}">${esc(x.type)}</a>` : `<code>${esc(x.type)}${x.collection ? '[]' : ''}${x.nullable ? '?' : ''}</code>`;
+  const noteHit = notes.find(n => n.type === 'entity' && n.project === p && n.title === cls);
+  const to = [...new Set(rel.to.map(x => x.type))], from = rel.from;
+  let h = crumbs([[p, `#/p/${enc(p)}`], ['Entities', `#/p/${enc(p)}/entities`], [cls]]) + `<h1 tabindex="-1">${esc(cls)}</h1><div class="hint">${esc(e.namespace)}${e.table_name ? ' &middot; table ' + esc(e.table_name) : ''}${e.base ? ' &middot; base <code>' + esc(e.base) + '</code>' : ''}${e.file ? ' &middot; ' + esc(e.file) : ''}${e.has_crud_api ? ' &middot; CRUD API' : ''}</div>`;
+  h += e.summary ? `<p>${esc(e.summary)}</p>` : `<p class="hint">No class description in this vault. Re-run the migration to carry it over: <code>shmem migrate</code>.</p>`;
+  h += `<p>${copyBtn(entityMarkdown(p, e, rel), 'Copy as Markdown')}</p>`;
+  h += '<h2>Relationships</h2>' + erdSvg(p, cls, e, rel, hasEnt);
+  h += `<h2>Fields (${(e.properties || []).length})</h2>` + (table(['Field', 'Type', 'Meaning'], (e.properties || []).map(x => ({ cells: [`<b>${esc(x.name)}</b>`, typeCell(x), esc(x.doc || '')] }))) || '<p class="hint">No fields.</p>');
+  h += `<h2 id="e-to">Links to (${to.length + rel.external.length})</h2>` + (to.map(chip).join('') + rel.external.map(x => `<span class="chip" title="not in this dictionary">${esc(x.type)}</span>`).join('') || '<span class="hint">None.</span>');
+  h += `<h2 id="e-from">Linked from (${from.length})</h2>` + (from.map(x => `<a class="chip" href="#/e/${enc(p)}/${enc(x.cls)}">${esc(x.cls)}.${esc(x.prop)}</a>`).join('') || '<span class="hint">None.</span>');
+  const ids = (MENTIONS[p] || {})[cls] || [];
+  h += `<h2>Mentioned in notes (${ids.length})</h2>` + (ids.map(id => byId.get(id)).filter(Boolean).map(n => `<a class="chip" href="${noteHref(n)}">${esc(n.title)}</a>`).join('') || '<span class="hint">No note names this entity.</span>');
+  if (cc) {
+    if (cc.forms.length) h += `<h2>Forms (${cc.forms.length})</h2>` + table(['Form', 'Label', 'Module', 'Version', 'Match'], cc.forms.map(f => ({ cells: [`<b>${esc(f.form)}</b>`, esc(f.label), `<a href="#/m/${enc(f.module)}">${esc(f.module)}</a>`, `<code>${esc(f.package_version)}</code>`, `<span class="chip">${esc(f.match)}</span>`] })));
+    if (cc.services.length) h += `<h2>Services (${cc.services.length}, ${cc.endpoint_count} endpoints)</h2>` + cc.services.map(s => `<a class="chip" href="#/p/${enc(p)}/api?q=${enc(s)}">${esc(s)}</a>`).join('');
+    if (cc.validators.length) h += `<h2>Validators (${cc.validators.length})</h2>` + cc.validators.map(v => { const x = codeOf(p).validators.find(y => y.name === v); return `<p><b>${esc(v)}</b>${x ? ` <span class="hint">${x.rules} rule(s). ${esc(x.summary)}</span>` : ''}</p>`; }).join('');
+    if (cc.migrations.count) h += `<h2>Migrations (${cc.migrations.count})</h2><p>First <a href="#/p/${enc(p)}/migrations?q=${enc(cc.migrations.first)}"><code>${esc(cc.migrations.first)}</code></a>, last <a href="#/p/${enc(p)}/migrations?q=${enc(cc.migrations.last)}"><code>${esc(cc.migrations.last)}</code></a>.</p>`;
+    if (cc.settings.length) h += `<h2>Settings (${cc.settings.length})</h2>` + cc.settings.map(s => `<code>${esc(s)}</code>`).join(' ');
+  }
+  setView(h, noteHit && noteHit.body != null ? `<h3>Vault note</h3><a href="#/n/${enc(noteHit.id)}">Open the note</a><dl><dt>path</dt><dd>${esc(noteHit.path)}</dd></dl>` : noteHit ? `<h3>Vault note</h3><dl><dt>path</dt><dd>${esc(noteHit.path)}</dd></dl>` : '');
+}
+function vReflist(p, name) {
+  const r = ((DICT[p] || {}).reflists || []).find(x => x.name === name); if (!r) return setView(crumbs([[p, `#/p/${enc(p)}`], [name]]) + emptyState({ title: `No reference list ${name} in ${p}.` }));
+  const used = refUsed[p][name] || [];
+  let h = crumbs([[p, `#/p/${enc(p)}`], ['Reference lists', `#/p/${enc(p)}/reflists`], [name]]) + `<h1 tabindex="-1">${esc(r.name)}</h1><div class="hint">List name <code>${esc(r.listName)}</code> &middot; ${esc(r.file)}${r.module ? ' &middot; module ' + esc(r.module) : ''}</div>${r.summary ? '<p>' + esc(r.summary) + '</p>' : ''}`;
+  h += `<h2>Items (${r.items.length})</h2>` + table(['Value', 'Name', 'Label', 'Meaning'], r.items.map(i => ({ cells: [esc(i.value), `<b>${esc(i.name)}</b>`, esc(i.label), esc(i.doc || '')] })));
+  h += `<h2>Used by (${used.length})</h2>` + (used.map(x => `<a class="chip" href="#/e/${enc(p)}/${enc(x.cls)}">${esc(x.cls)}.${esc(x.prop)}</a>`).join('') || '<span class="hint">Not used by an entity in the scanned code.</span>');
+  setView(h);
+}
+// ---- notes: facets for kind, status, type and project; all of them live in the address ----
+const FACETS = [['kind', 'Kind'], ['status', 'Status'], ['type', 'Type'], ['project', 'Project']];
+function vNotes(p, pre) {
+  const base = (p ? (notesByProject.get(p) || []) : notes).slice().sort((a, b) => b.updated.localeCompare(a.updated));
+  const facets = FACETS.filter(([k]) => !(p && k === 'project'));
+  const val = k => route.qs.get(k) || (k === 'kind' ? 'knowledge' : 'all');
+  const pass = (n, skip) => facets.every(([k]) => k === skip || val(k) === 'all' || (k === 'project' ? (n.project || '(none)') : n[k]) === val(k));
+  let h = pre || (crumbs([['All notes']]) + '<h1 tabindex="-1">All notes</h1>');
+  h += '<p class="hint">Knowledge notes by default: decisions, rules, gotchas and how-tos. Worklog is session summaries and observations; catalogue is config items, entities, projects and modules read from code and packages.</p>';
+  setView(h + '<div class="facets" id="nfacets"></div>' + filterBox('nfq', 'Filter notes by title, text, project or module'));
+  const box = $('#nfq'), out = $('#nfq-out'); let limit = PAGE; box.value = route.qs.get('q') || '';
+  const draw = () => {
+    const t = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean), byText = base.filter(n => t.every(w => hayOf(n).includes(w)));
+    $('#nfacets').innerHTML = facets.map(([k, label]) => { const counts = {}; byText.filter(n => pass(n, k)).forEach(n => { const v = k === 'project' ? (n.project || '(none)') : n[k]; counts[v] = (counts[v] || 0) + 1; });
+      const all = Object.values(counts).reduce((a, b) => a + b, 0), cur = val(k);
+      return `<div role="group" aria-label="${label}"><b>${label}</b>` + [['all', all], ...Object.entries(counts).sort((a, b) => b[1] - a[1])].map(([v, n]) => `<button type="button" class="facet" data-facet="${k}" data-val="${esc(v)}" aria-pressed="${cur === v}">${esc(v)}<em>${n}</em></button>`).join('')
+        + (cur !== 'all' && !(cur in counts) ? `<button type="button" class="facet" data-facet="${k}" data-val="${esc(cur)}" aria-pressed="true">${esc(cur)}<em>0</em></button>` : '') + '</div>'; }).join('');
+    const hit = byText.filter(n => pass(n)), shown = hit.slice(0, limit);
+    out.innerHTML = (table(['Note', 'Type', 'Status', 'Project', 'Updated'], shown.map(n => ({ go: noteHref(n), cells: [esc(n.title), `<span class="chip ${esc(n.type)}">${esc(n.type)}</span>`, `<span class="chip ${esc(n.status)}">${esc(n.status)}</span>`, esc(n.project || '-'), esc(n.updated.slice(0, 10))] })))
+      || emptyState({ title: box.value.trim() ? `No match for "${box.value.trim()}"` : 'No notes match these filters.', clear: box.value.trim() ? 'nfq' : '' }))
+      + (hit.length > shown.length ? `<p><button type="button" class="more" data-more="nfq">Show ${Math.min(PAGE, hit.length - shown.length)} more</button></p>` : '');
+    $('#nfq-n').textContent = hit.length > shown.length ? `${shown.length} of ${hit.length} shown` : `${hit.length} shown`;
+  };
+  box.addEventListener('input', () => { limit = PAGE; setParams({ q: box.value.trim() }); draw(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.value) { e.stopPropagation(); box.value = ''; setParams({ q: '' }); draw(); } });
+  $('#nfacets').addEventListener('click', e => { const b = e.target.closest('button.facet'); if (!b) return; const k = b.dataset.facet, v = b.dataset.val; setParams({ [k]: v === (k === 'kind' ? 'knowledge' : 'all') ? '' : v }); limit = PAGE; draw(); });
+  out.addEventListener('click', e => { if (e.target.closest('[data-more="nfq"]')) { limit += PAGE; draw(); } if (e.target.closest('[data-clear="nfq"]')) { box.value = ''; setParams({ q: '' }); draw(); box.focus(); } });
+  draw();
+}
+// ---- observations: what each session did, as a timeline by day and session ----
+let obsF = { scope: null, kinds: new Set(), project: '', q: '' };
+function obsItem(o) {
+  return `<div class="obs"><span class="chip k-${esc(o.kind)}">${esc(o.kind)}</span><a class="t" href="#/n/${enc(o.id)}">${esc(o.title)}</a>`
+    + (o.narrative && o.narrative !== o.title ? `<p>${esc(o.narrative)}</p>` : '')
+    + ((o.facts || []).length ? '<ul>' + o.facts.map(f => `<li>${esc(f)}</li>`).join('') + '</ul>' : '')
+    + ((o.files || []).length ? '<div class="files">' + o.files.map(f => `<code title="${esc(f)}">${esc(f)}</code>`).join('') + '</div>' : '') + '</div>';
+}
+function obsTimeline(list, showProject) {
+  let h = '', day = null, sess = null;
+  list.forEach(o => {
+    if (o.day !== day) { if (sess) h += '</div>'; sess = null; day = o.day; h += `<div class="tl-day">${esc(day)}</div>`; }
+    const key = o.project + '|' + o.session;
+    if (key !== sess) {
+      if (sess) h += '</div>';
+      sess = key;
+      const n = byId.get(o.session_note), count = list.filter(x => x.day === day && x.project === o.project && x.session === o.session).length;
+      h += `<div class="tl-sess"><div class="sh"><b>Session ${esc(o.session.slice(0, 8))}</b>${showProject ? `<a class="chip" href="#/p/${enc(o.project)}/observations">${esc(o.project)}</a>` : ''}`
+        + (n ? `<a href="#/n/${enc(n.id)}">${esc(n.title)}</a>` : '<span class="hint">no session note</span>') + `<span class="hint">${count} observation${count === 1 ? '' : 's'}</span></div>`;
+    }
+    h += obsItem(o);
+  });
+  return h + (sess ? '</div>' : '');
+}
+function vObservations(p, pre) {
+  const all = p ? projObs(p) : OBS;
+  if (obsF.scope !== (p || '')) obsF = { scope: p || '', kinds: new Set(), project: '', q: route.qs.get('q') || '' };  // filters belong to one page
+  let h = pre || (crumbs([['Observations']]) + '<h1 tabindex="-1">Observations</h1>');
+  h += '<p class="hint">What each session did, written by the session extraction: typed, with the files each touched. A record of work, never shown to agents in the session brief and never shared with the Hub. Terminal: <code>shmem observations' + (p ? ' --project ' + esc(shq(p)) : '') + '</code>.</p>';
+  const ts = TOK && TOK.observations ? (p ? TOK.observations.projects[p] : TOK.observations.overall) : null;
+  h += tokenBlock(ts, 'Token savings', 'observations');
+  if (!all.length) return setView(h + emptyState({ title: 'No observations yet.', why: 'They appear after a session ends with memory and automatic extraction on. A queued session is extracted by the catch-up.', cmd: 'shmem extract --catch-up' }));
+  const counts = {}; all.forEach(o => counts[o.kind] = (counts[o.kind] || 0) + 1);
+  const projs = [...new Set(OBS.map(o => o.project))].sort();
+  h += '<div class="tools" style="flex-wrap:wrap">' + `<input id="obq" aria-label="Filter observations" placeholder="Filter by title, fact or file" autocomplete="off" value="${esc(obsF.q)}">`
+    + (!p && projs.length > 1 ? '<select id="obp" aria-label="Project"><option value="">All projects</option>' + projs.map(x => `<option${x === obsF.project ? ' selected' : ''}>${esc(x)}</option>`).join('') + '</select>' : '')
+    + OBS_TYPES.filter(k => counts[k]).map(k => `<button type="button" class="kind${obsF.kinds.has(k) ? ' on' : ''}" data-kind="${k}" aria-pressed="${obsF.kinds.has(k)}">${k}<em>${counts[k]}</em></button>`).join('')
+    + '<span id="obq-n" aria-live="polite"></span></div><div id="obq-out"></div>';
+  setView(h);
+  const draw = () => {
+    const t = obsF.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const hit = all.filter(o => (!obsF.kinds.size || obsF.kinds.has(o.kind)) && (p || !obsF.project || o.project === obsF.project)
+      && t.every(w => (o.title + ' ' + o.narrative + ' ' + (o.facts || []).join(' ') + ' ' + (o.files || []).join(' ') + ' ' + o.project).toLowerCase().includes(w)));
+    const shown = hit.slice(0, 400);
+    $('#obq-out').innerHTML = obsTimeline(shown, !p) || emptyState({ title: obsF.q ? `No match for "${obsF.q}"` : 'No observation of these kinds.' });
+    $('#obq-n').textContent = hit.length > shown.length ? `${shown.length} of ${hit.length} shown, refine the filter` : `${hit.length} shown`;
+  };
+  $('#obq').addEventListener('input', e => { obsF.q = e.target.value; setParams({ q: obsF.q.trim() }); draw(); });
+  if ($('#obp')) $('#obp').addEventListener('change', e => { obsF.project = e.target.value; draw(); });
+  document.querySelectorAll('button.kind').forEach(b => b.addEventListener('click', () => { const k = b.dataset.kind; obsF.kinds.has(k) ? obsF.kinds.delete(k) : obsF.kinds.add(k); b.classList.toggle('on'); b.setAttribute('aria-pressed', obsF.kinds.has(k)); draw(); }));
+  draw();
+}
+function vNote(id) {
+  const n = byId.get(id); if (!n) return setView(emptyState({ title: 'No such note.', why: 'It may have been renamed, rejected or superseded since this page was built.', cmd: 'shmem view' }));
+  if (isLeanEntity(n)) return location.replace(noteHref(n));
+  const bl = (back.get(id) || []).map(b => `<a href="${noteHref(b)}">${esc(b.title)}</a>`).join('') || '<span style="color:var(--mute)">None</span>';
+  const props = [['id', n.id], ['project', n.project], ['modules', n.modules.join(', ')], ['version', n.shesha_version], ['scope', n.scope], ['source', n.source], ['created', n.created], ['updated', n.updated], ['path', n.path],
+    ['to read', '~' + (n.read_tokens || 0) + ' tokens'], ['to discover', n.discovery_tokens ? '~' + n.discovery_tokens + ' tokens' : 'not measured']].filter(p => p[1]);
+  const sid = /^session:/.test(n.source) ? n.source.slice(8) : '';
+  let banner = '';
+  if (n.status === 'inbox' && F) {
+    const i = F.inbox.findIndex(r => r.id === id), row = F.inbox[i];
+    if (row) {
+      const prev = F.inbox[i - 1], next = F.inbox[i + 1];
+      banner = `<div class="banner review" role="region" aria-label="Review"><b>Waiting for review</b> (${i + 1} of ${F.inbox.length}). Source: ${esc(n.source || 'none')}.<br>`
+        + (n.source ? copyBtn(row.accept, 'Copy accept') : `Accept needs <code>--source</code>: ${copyBtn(row.accept + ' --source <where it came from>', 'Copy accept')}`) + copyBtn(row.reject, 'Copy reject')
+        + `<span style="float:right">${prev ? `<a href="#/n/${enc(prev.id)}">Previous</a>` : ''}${prev && next ? ' &middot; ' : ''}${next ? `<a href="#/n/${enc(next.id)}">Next</a>` : ''}</span></div>`;
+    }
+  }
+  setView((n.project ? crumbs([[n.project, `#/p/${enc(n.project)}`], [n.title]]) : '') + `<h1 tabindex="-1">${esc(n.title)}</h1><div><span class="chip ${esc(n.type)}">${esc(n.type)}</span><span class="chip ${esc(n.status)}">${esc(n.status)}</span><span class="chip">${esc(n.kind)}</span>`
+    + (sid ? `<span class="chip session">from session ${esc(sid.slice(0, 8))}</span>` : '') + `</div>${banner}<div class="note-body">${render(n.body)}</div>`,
+    '<h3>Properties</h3><dl>' + props.map(p => `<dt>${p[0]}</dt><dd>${esc(p[1])}</dd>`).join('') + '</dl><h3>Backlinks</h3>' + bl);
+}
+function vSearch(q) {
+  const t = q.toLowerCase().trim().split(/\s+/).filter(Boolean); if (!t.length) return location.replace('#/findings');
+  const hit = h => t.every(w => h.includes(w)), CAP = 40; let h = `<h1 tabindex="-1">Search</h1><p class="hint">${esc(q)}</p>`;
+  const nn = notes.filter(n => n.kind !== 'catalogue' && hit(hayOf(n)));
+  const ee = [], rr = [], jj = [], ss = [], pp = [];
+  projects.forEach(p => { ((DICT[p] || {}).entities || []).forEach(e => { if (hit((e.class_name + ' ' + e.namespace + ' ' + (e.properties || []).map(x => x.name).join(' ')).toLowerCase())) ee.push([p, e]); });
+    ((DICT[p] || {}).reflists || []).forEach(r => { if (hit((r.name + ' ' + r.listName + ' ' + r.items.map(i => i.name + ' ' + i.label).join(' ')).toLowerCase())) rr.push([p, r]); });
+    ((DICT[p] || {}).jobs || []).forEach(j => { if (hit((j.name + ' ' + (j.summary || '')).toLowerCase())) jj.push([p, j]); });
+    codeOf(p).services.forEach(s => s.endpoints.forEach(e => { if (hit((s.name + ' ' + e.name + ' ' + e.route + ' ' + e.summary).toLowerCase())) ss.push([p, s, e]); }));
+    codeOf(p).permissions.forEach(x => { if (hit((x.name + ' ' + x.label + ' ' + x.description).toLowerCase())) pp.push([p, x]); }); });
+  const more = (n, href) => n > CAP ? ` <a href="${href}">see all ${n}</a>` : '';
+  h += `<h2>Notes (${nn.length})${more(nn.length, '#/notes?kind=all&q=' + enc(q))}</h2>` + (table(['Note', 'Type', 'Project'], nn.slice(0, CAP).map(n => ({ go: noteHref(n), cells: [esc(n.title), `<span class="chip ${esc(n.type)}">${esc(n.type)}</span>`, esc(n.project || '-')] }))) || '<span class="hint">None.</span>');
+  h += `<h2>Entities (${ee.length})</h2>` + (table(['Entity', 'Project', 'Namespace'], ee.slice(0, CAP).map(([p, e]) => ({ go: `#/e/${enc(p)}/${enc(e.class_name)}`, cells: [`<b>${esc(e.class_name)}</b>`, esc(p), esc(e.namespace)] }))) || '<span class="hint">None.</span>');
+  h += `<h2>Reference lists (${rr.length})</h2>` + (table(['List', 'Project', 'Items'], rr.slice(0, CAP).map(([p, r]) => ({ go: `#/r/${enc(p)}/${enc(r.name)}`, cells: [`<b>${esc(r.name)}</b>`, esc(p), r.items.length] }))) || '<span class="hint">None.</span>');
+  h += `<h2>Services and endpoints (${ss.length})</h2>` + (table(['Endpoint', 'Service', 'Project', 'Route'], ss.slice(0, CAP).map(([p, s, e]) => ({ go: `#/p/${enc(p)}/api?q=${enc(s.name)}`, cells: [`<b>${esc(e.name)}</b>`, esc(s.name), esc(p), `<code>${esc(e.route)}</code>`] }))) || '<span class="hint">None.</span>');
+  h += `<h2>Permissions (${pp.length})</h2>` + (table(['Permission', 'Project', 'Description'], pp.slice(0, CAP).map(([p, x]) => ({ go: `#/p/${enc(p)}/permissions`, cells: [`<b>${esc(x.name)}</b>`, esc(p), esc(x.description)] }))) || '<span class="hint">None.</span>');
+  h += `<h2>Jobs (${jj.length})</h2>` + (table(['Job', 'Project', 'What it does'], jj.slice(0, CAP).map(([p, j]) => ({ go: `#/p/${enc(p)}/jobs`, cells: [`<b>${esc(j.name)}</b>`, esc(p), esc(j.summary || '')] }))) || '<span class="hint">None.</span>');
+  setView(h);
+}
+
+// ---- router: one table, one dispatch ----
+const VIEWS = { findings: vFindings, settings: () => vSettings(), observations: () => vObservations(null), notes: () => vNotes(null), modules: vModules, module: () => vModule(route.m),
+  project: () => vProject(route.p, route.tab), entity: () => vEntity(route.p, route.c), reflist: () => vReflist(route.p, route.n), note: () => vNote(route.id), search: () => vSearch(route.q), graph: () => showGraph() };
+function go() {
+  route = parse();
+  if (route.v === 'note') { const n = byId.get(route.id); if (n && n.project) route.p = n.project; }
+  if (route.v === 'module') route.p = null;
+  buildNav(); $('#app').classList.remove('menu'); $('#bMenu').setAttribute('aria-expanded', 'false');
+  if (document.activeElement !== $('#q')) $('#q').value = route.v === 'search' ? route.q : '';
+  (VIEWS[route.v] || vFindings)();
+  const h1 = $('#view h1'), title = route.v === 'graph' ? 'Graph' : h1 ? h1.textContent : 'Knowledge Vault';
+  document.title = title + ' - Knowledge Vault'; $('#announce').textContent = title;
+  // move focus to the new heading, unless the person is typing in the header search
+  if (h1 && document.activeElement !== $('#q') && go.ready) { if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1'); h1.focus({ preventScroll: true }); }
+  go.ready = true;
+}
+window.addEventListener('hashchange', go);
+$('#bGraph').addEventListener('click', () => { location.hash = route.v === 'graph' ? '#/findings' : '#/graph'; });
+$('#bMenu').addEventListener('click', () => { const open = $('#app').classList.toggle('menu'); $('#bMenu').setAttribute('aria-expanded', open); });
+$('#skip').addEventListener('click', () => { const h1 = $('#view h1'); (h1 || $('#view')).focus(); });
+// Header search: the first keystroke adds one history entry; while on the search page the address is rewritten in place.
+let timer; $('#q').addEventListener('input', e => { clearTimeout(timer); timer = setTimeout(() => {
+  const v = e.target.value.trim();
+  if (route.v === 'search') { if (!v) { location.replace('#/findings'); return; } try { history.replaceState(null, '', '#/search/' + enc(v)); } catch (x) { /* keep the address */ } route = parse(); vSearch(route.q); return; }
+  if (v) location.assign('#/search/' + enc(v));
+}, 250); });
+function scrollToSection(s) { const el = document.getElementById(s.dataset.scroll); if (el) { el.scrollIntoView({ behavior: 'smooth' }); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } }
+// A [data-scroll] that is not a real <button> (the '+N more' in the entity diagram) answers Enter and Space like one.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const s = e.target.closest && e.target.closest('[data-scroll][role=button]'); if (!s || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault(); e.stopPropagation(); scrollToSection(s);
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.copy'); if (b) { navigator.clipboard.writeText(b.dataset.cmd).then(() => { b.classList.add('done'); b.textContent = 'Copied'; setTimeout(() => { b.classList.remove('done'); b.textContent = 'Copy again'; }, 1500); }, () => toast('The browser did not allow copying. Select the text instead.', true)); return; }
+  const s = e.target.closest('[data-scroll]'); if (s) { scrollToSection(s); return; }
+  const c = e.target.closest('tr[data-go]'); if (c && !e.target.closest('a, button')) location.hash = c.dataset.go;
+});
+
+// ---- keyboard: one dispatcher; the help overlay is generated from the same list ----
+function rowLinks() { return [...document.querySelectorAll('#view tr a.rl')]; }
+function moveRow(step) {
+  const rows = rowLinks(); if (!rows.length) return;
+  const cur = document.querySelector('#view tr.row-cur'); let i = cur ? rows.findIndex(a => a.closest('tr') === cur) : -1;
+  i = Math.max(0, Math.min(rows.length - 1, i + step)); if (cur) cur.classList.remove('row-cur');
+  const a = rows[i]; a.closest('tr').classList.add('row-cur'); a.focus({ preventScroll: true }); a.scrollIntoView({ block: 'nearest' });
+}
+function stepTab(step) {
+  if (route.v !== 'project') return; const tabs = projTabs(route.p).map(t => t[0]), i = tabs.indexOf(route.tab || '');
+  const k = tabs[(i + step + tabs.length) % tabs.length]; location.hash = `#/p/${enc(route.p)}${k ? '/' + k : ''}`;
+}
+const KEYS = [
+  { key: '/', help: 'Focus the search box', run: () => $('#q').focus() },
+  { key: 'j', help: 'Next row in a table', run: () => moveRow(1) },
+  { key: 'k', help: 'Previous row in a table', run: () => moveRow(-1) },
+  { key: 'Enter', help: 'Open the selected row', run: null },
+  { key: '[', help: 'Previous project tab', run: () => stepTab(-1) },
+  { key: ']', help: 'Next project tab', run: () => stepTab(1) },
+  { key: 'Escape', help: 'Close a dialog, or clear and leave a filter box', run: null },
+  { key: '?', help: 'Show these shortcuts', run: () => showHelp() },
+];
+function showHelp() { modal('<h2 id="m-title">Keyboard shortcuts</h2><div class="keys">' + KEYS.map(k => `<kbd>${esc(k.key)}</kbd><span>${esc(k.help)}</span>`).join('') + '</div>', null); }
+document.addEventListener('keydown', e => {
+  if (document.querySelector('.modal-bg')) return;  // the dialog handles its own keys
+  const tag = (e.target.tagName || '').toUpperCase();
+  if (e.key === 'Escape' && ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) { e.target.blur(); return; }
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = KEYS.find(x => x.key === e.key && x.run); if (!k) return;
+  e.preventDefault(); k.run();
+});
+
+// ---- settings: shows every setting; saves the vault's own while `shmem view --serve` runs ----
+const TOKEN = (document.querySelector('meta[name="shmem-token"]') || {}).content || '';
+const LIVE = !!TOKEN && location.protocol.startsWith('http');
+let SET = D.settings || null;
+function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.setAttribute('role', err ? 'alert' : 'status'); t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', err ? 6000 : 3000); }
+async function api(change) {
+  if (!LIVE) { toast('Read-only: run `shmem view --serve` to save changes', true); return false; }
+  try {
+    const r = await fetch('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Shmem-Token': TOKEN }, body: JSON.stringify(change) });
+    const out = await r.json().catch(() => ({ error: 'unexpected reply (' + r.status + ')' }));
+    if (r.status === 409 && out.confirm) {  // widens sharing: show what it releases and ask for the typed confirmation
+      const c = out.confirm;
+      modal(`<h2 id="m-title">This lets notes go to the Hub</h2><p>${esc(out.error)}</p><ul>` + c.details.slice(0, 25).map(n => `<li><a href="#/n/${enc(n.id)}" target="_blank">${esc(n.title)}</a> <span class="hint">${esc(n.project)}</span></li>`).join('') + `</ul><input id="m-confirm" aria-label="Type to confirm" autocomplete="off" placeholder="${esc(c.expected)}">`,
+        bg => api({ ...change, confirm: bg.querySelector('#m-confirm').value }));
+      return false;
+    }
+    if (!r.ok) { toast(out.error || ('refused (' + r.status + ')'), true); return false; }
+    toast(out.message + (out.warning ? ' (page refresh failed: ' + out.warning + ')' : ''));
+    if (out.settings) SET = out.settings; else await loadSettings();
+    vSettings(); return true;
+  } catch (e) { toast('The viewer server is not answering: ' + e.message, true); return false; }
+}
+// An accessible dialog: Esc closes it, Tab stays inside, focus returns to what opened it. onOk null = a close-only dialog.
+function modal(html, onOk) {
+  const opener = document.activeElement, bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">${html}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button type="button" class="btn" data-x>${onOk ? 'Cancel' : 'Close'}</button>${onOk ? '<button type="button" class="btn primary" data-ok>Confirm</button>' : ''}</div></div>`;
+  document.body.appendChild(bg);
+  const close = () => { bg.remove(); if (opener && opener.focus && document.contains(opener)) opener.focus(); };
+  bg.addEventListener('click', e => { if (e.target === bg || e.target.hasAttribute('data-x')) close(); });
+  bg.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Enter' && onOk && e.target.matches('input')) { e.preventDefault(); bg.querySelector('[data-ok]').click(); return; }
+    if (e.key !== 'Tab') return;
+    const f = [...bg.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, [tabindex]:not([tabindex="-1"])')]; if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  if (onOk) bg.querySelector('[data-ok]').addEventListener('click', async () => { if (await onOk(bg)) close(); });
+  (bg.querySelector('input') || bg.querySelector('[data-ok]') || bg.querySelector('[data-x]')).focus();
+}
+function previewHtml(pv) {
+  const ws = Object.entries(pv.would_share || {}).map(([k, n]) => `${n} ${esc(k)}`).join(', ') || 'nothing';
+  const held = Object.entries(pv.held_back || {}).filter(([k, n]) => n && k !== 'not_opted_in').map(([k, n]) => `${n} ${esc(k.replace('_', ' '))}`).join(', ') || 'none';
+  return `<p><b>Would share:</b> ${ws}.<br><b>Held back:</b> ${held}.</p>` + ((pv.double_check || []).length ? '<p><b>Double-check these</b> (a deny-list cannot recognise what they mention):</p><ul>' + pv.double_check.map(d => `<li><a href="#/n/${enc(d.id)}" target="_blank">${esc(d.title)}</a> <span class="hint">${esc(d.check.join(', '))}</span></li>`).join('') + '</ul>' : '<p class="hint">Nothing flagged to double-check.</p>');
+}
+async function loadSettings() {
+  if (!LIVE) return;
+  try { const r = await fetch('/api/settings', { headers: { 'X-Shmem-Token': TOKEN } }); if (r.ok) SET = await r.json(); } catch (e) { /* keep the built-in copy */ }
+}
+function vSettings() {
+  if (!SET) return setView('<h1 tabindex="-1">Settings</h1>' + emptyState({ title: 'No settings in this build.', why: 'Rebuild the page.', cmd: 'shmem view' }));
+  const dis = LIVE && !SET.file_error ? '' : ' disabled';
+  let h = '<h1 tabindex="-1">Settings</h1>' + (SET.file_error ? `<div class="banner ro"><b>The settings file cannot be read, so nothing can be saved.</b> ${esc(SET.file_error)}</div>` : '') + (LIVE ? `<div class="banner live">Changes save to <code>${esc(SET.file)}</code> straight away, through the same rules as the <code>shmem</code> commands. Findings and project pages catch up on the next <code>shmem view</code>.</div>`
+    : '<div class="banner ro">Read-only. To change settings here, start the viewer with <code>shmem view --serve</code> and open the address it prints. Each setting also shows its command.</div>');
+  h += '<div class="set-sec"><h2>Search and models</h2><p class="hint">Stored in the vault (<code>shmem.json</code>). Command: <code>shmem config set &lt;key&gt; &lt;value&gt;</code>.</p>';
+  SET.vault.forEach(r => {
+    const input = r.choices ? `<select id="v-${r.key}" aria-label="${esc(r.label)}"${dis}>` + r.choices.map(c => `<option${c === r.value ? ' selected' : ''}>${esc(c)}</option>`).join('') + '</select>'
+      : `<input id="v-${r.key}" aria-label="${esc(r.label)}" value="${esc(r.value)}"${dis}>`;
+    const extra = r.key === 'retrieval_mode' ? `<br><span>Vectors: ${esc(SET.vectors.detail)}</span>` : '';
+    h += `<div class="set-row"><div class="lbl"><b>${esc(r.label)}</b><span>${esc(r.help)}</span>${extra}</div><div>${input}</div><button type="button" class="btn" data-save="${r.key}"${dis}>Save</button></div>`;
+  });
+  h += '</div>';
+  const sh = SET.sharing;
+  h += `<div class="set-sec" id="s-share"><h2>Sharing with the Knowledge Hub</h2><p class="hint">Off unless you turn a project on. Turning on shows what would be shared and asks you to type the project name. Turning off is one click and only ever shares less.</p>
+    <div class="set-row"><div class="lbl"><b>Default for projects with no choice of their own</b><span>On would share every project you have not turned off.</span></div><div><span class="pill ${sh.default ? 'on' : 'off'}">${sh.default ? 'on' : 'off'}</span></div>
+    <button type="button" class="btn${sh.default ? ' danger' : ''}" data-default="${sh.default ? 'off' : 'on'}"${dis}>${sh.default ? 'Turn off' : 'Turn on...'}</button></div>`;
+  h += table(['Project', 'Sharing', 'Would share', 'To double-check', ''], sh.projects.map(p => ({ cells: [`<b>${esc(p.project)}</b>${p.own_choice ? '' : ' <span class="hint">(default)</span>'}`, `<span class="pill ${p.on ? 'on' : 'off'}">${p.on ? 'on' : 'off'}</span>`,
+    Object.values(p.preview.would_share || {}).reduce((a, n) => a + n, 0) + ' note(s)', (p.preview.double_check || []).length,
+    p.on ? `<button type="button" class="btn danger" data-off="${esc(p.project)}"${dis}>Turn off</button>` : `<button type="button" class="btn primary" data-on="${esc(p.project)}"${dis}>Turn on...</button>`] })));
+  if (sh.requests.length) h += '<h3>Requests from the Hub</h3>' + sh.requests.map(r => `<p>The Hub asked to turn on <b>${esc(r.project)}</b>. <button type="button" class="btn primary" data-on="${esc(r.project)}"${dis}>Review and turn on...</button> <button type="button" class="btn" data-dismiss="${esc(r.project)}"${dis}>Dismiss</button></p>`).join('');
+  h += '</div>';
+  const termList = (which, label, list, help) => `<div class="set-row" style="grid-template-columns:220px 1fr"><div class="lbl"><b>${label}</b><span>${help}</span></div><div>`
+    + (list.map(t => `<span class="termchip">${esc(t)}<button type="button" aria-label="Remove term ${esc(t)}" title="Remove" data-rmterm="${which}" data-term="${esc(t)}"${dis}>&times;</button></span>`).join('') || '<span class="hint">None yet.</span>')
+    + `<div class="addrow"><input id="t-${which}" aria-label="Add a term to ${esc(label)}" placeholder="Add a term"${dis}><button type="button" class="btn" data-addterm="${which}"${dis}>Add</button></div></div></div>`;
+  h += '<div class="set-sec"><h2>Never share notes that mention</h2><p class="hint">A note naming any of these is held back, never rewritten. Only the words listed here are caught; the double-check list helps with the rest. Command: <code>shmem share terms add|remove</code>.</p>'
+    + termList('redact', 'Names', sh.redact_terms, 'Clients, projects, products, people.') + termList('domain', 'Business words', sh.domain_block_terms, 'Domain words that would identify the work.') + '</div>';
+  h += '<div class="set-sec"><h2>Retracted notes</h2><p class="hint">Never shared again; the next push asks the Hub to drop its copy. Command: <code>shmem share retract &lt;id&gt;</code>.</p>'
+    + (table(['Note', 'Id', ''], sh.retracted.map(r => ({ cells: [byId.has(r.id) ? `<a href="#/n/${enc(r.id)}">${esc(r.title)}</a>` : esc(r.title), `<code>${esc(r.id)}</code>`, `<button type="button" class="btn" data-unretract="${esc(r.id)}"${dis}>Allow again...</button>`] }))) || '<span class="hint">None.</span>')
+    + `<div class="addrow"><input id="t-retract" aria-label="Note id to retract" placeholder="Note id, e.g. x-54907dbafd"${dis}><button type="button" class="btn" data-retract${dis}>Retract</button></div></div>`;
+  h += `<div class="set-sec"><h2>Claude Code plugin options</h2><p class="hint">These belong to Claude Code, so this page shows them and does not change them. To change them: <code>${esc(SET.plugin_command)}</code></p>`
+    + table(['Option', 'Value'], SET.plugin.map(r => ({ cells: [`<b>${esc(r.label)}</b> <span class="hint">${esc(r.key)}</span>`, esc(String(r.value))] }))) + '</div>';
+  if (SET.hub_routes) h += `<div class="set-sec"><h2>Advanced</h2><p class="hint">Hub routes override (edit <code>shmem.json</code> by hand):</p><pre>${esc(JSON.stringify(SET.hub_routes, null, 1))}</pre></div>`;
+  setView(h);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || !$('#view').contains(t) || route.v !== 'settings') return;
+  const d = t.dataset;
+  if (d.save) { const el = $('#v-' + d.save); api({ action: 'set', key: d.save, value: el.value }); }
+  else if (d.off) api({ action: 'share_project', project: d.off, on: false });
+  else if (d.on) { const p = SET.sharing.projects.find(x => x.project === d.on) || { preview: {} };
+    modal(`<h2 id="m-title">Share ${esc(d.on)} with the Hub?</h2>` + previewHtml(p.preview) + `<p>Every <code>shmem sync push</code> will send these notes. Type <b>${esc(d.on)}</b> to confirm.</p><input id="m-confirm" aria-label="Type the project name to confirm" autocomplete="off">`,
+      bg => api({ action: 'share_project', project: d.on, on: true, confirm: bg.querySelector('#m-confirm').value })); }
+  else if (d.default === 'on') modal('<h2 id="m-title">Share every project by default?</h2><p>Projects you have not turned off would be shared on the next push. Type <b>all projects</b> to confirm.</p><input id="m-confirm" aria-label="Type all projects to confirm" autocomplete="off">',
+      bg => api({ action: 'share_default', on: true, confirm: bg.querySelector('#m-confirm').value }));
+  else if (d.default === 'off') api({ action: 'share_default', on: false });
+  else if (d.dismiss) api({ action: 'dismiss_request', project: d.dismiss });
+  else if (d.addterm) { const el = $('#t-' + d.addterm); if (el.value.trim()) api({ action: 'terms', list: d.addterm, op: 'add', terms: [el.value.trim()] }); }
+  else if (d.rmterm) api({ action: 'terms', list: d.rmterm, op: 'remove', terms: [d.term] });
+  else if ('retract' in d) { const el = $('#t-retract'); if (el.value.trim()) api({ action: 'retract', id: el.value.trim() }); }
+  else if (d.unretract) modal(`<h2 id="m-title">Allow ${esc(d.unretract)} to be shared again?</h2><p>It is shared on the next push if its project is on. Type the id to confirm.</p><input id="m-confirm" aria-label="Type the id to confirm" autocomplete="off">`,
+      bg => api({ action: 'unretract', id: d.unretract, confirm: bg.querySelector('#m-confirm').value }));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.addrow input')) { const b = e.target.parentElement.querySelector('button'); if (b) b.click(); } });
+
+// ---- graph view: knowledge and session notes, projects and modules (built by the engine: one node each) ----
+function showGraph() {
+  $('#view').style.display = 'none'; $('#app').classList.remove('with-side');
+  const cv = $('#graph'), G = D.graph || { nodes: [], edges: [] }; cv.style.display = 'block';
+  cv.setAttribute('aria-label', `Graph of ${G.nodes.length} nodes and ${G.edges.length} links. The list after it has every node as a link.`);
+  $('#graph-links').innerHTML = G.nodes.map(n => `<li><a href="${esc(n.go)}">${esc(n.kind)}: ${esc(n.label)}</a></li>`).join('');
+  drawGraph(cv, G);
+}
+function drawGraph(cv, G) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight, ctx = cv.getContext('2d');
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const css = getComputedStyle(document.documentElement), col = k => css.getPropertyValue('--graph-' + k).trim();
+  const colors = { edge: col('edge'), note: col('note'), session: col('session'), project: col('project'), module: col('module'), label: col('label') };
+  const arr = G.nodes.slice(0, 700).map(n => ({ ...n, x: W / 2 + (Math.random() - .5) * W * .6, y: H / 2 + (Math.random() - .5) * H * .6, vx: 0, vy: 0 }));
+  const es = G.edges.filter(([a, b]) => a < arr.length && b < arr.length).map(([a, b]) => [arr[a], arr[b]]);
+  const hub = n => n.kind === 'project' || n.kind === 'module', color = n => colors[n.kind] || colors.note;
+  let it = 0;
+  (function step() {
+    arr.forEach(a => { arr.forEach(b => { if (a !== b) { let dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy + 30; const f = 900 / d2; a.vx += dx * f * .02; a.vy += dy * f * .02; } }); });
+    es.forEach(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y; a.vx += dx * .004; a.vy += dy * .004; b.vx -= dx * .004; b.vy -= dy * .004; });
+    let energy = 0;
+    arr.forEach(a => { a.vx += (W/2 - a.x) * .0015; a.vy += (H/2 - a.y) * .0015; a.x = Math.max(8, Math.min(W - 8, a.x + a.vx)); a.y = Math.max(10, Math.min(H - 8, a.y + a.vy)); a.vx *= .85; a.vy *= .85; energy += Math.abs(a.vx) + Math.abs(a.vy); });
+    ctx.clearRect(0, 0, W, H); ctx.strokeStyle = colors.edge; ctx.lineWidth = 1;
+    es.forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+    arr.forEach(n => { ctx.fillStyle = color(n); ctx.beginPath(); ctx.arc(n.x, n.y, hub(n) ? 6 : 4, 0, 7); ctx.fill(); ctx.fillStyle = colors.label; ctx.font = (hub(n) ? '11px' : '10px') + ' sans-serif'; ctx.fillText(n.label.length > 32 ? n.label.slice(0, 31) + '\u2026' : n.label, n.x + 8, n.y + 3); });
+    if (++it < 400 && energy > arr.length * 0.02 && cv.style.display === 'block') requestAnimationFrame(step);
+  })();
+  cv.onclick = e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; const hit = arr.find(n => Math.hypot(n.x - x, n.y - y) < 9); if (hit) location.hash = hit.go; };
+}
+
+// ---- theme ----
+$('#bTheme').addEventListener('click', () => {
+  const dark = document.documentElement.getAttribute('data-theme') ? document.documentElement.getAttribute('data-theme') === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = dark ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('shmem-theme', next); } catch (e) { /* file:// storage can throw */ }
+  if (route.v === 'graph') showGraph();
+});
+const entTotal = projects.reduce((a, p) => a + count(p, 'entities'), 0);
+$('#meta').textContent = `${knowledge.length} knowledge notes, ${OBS.length} observations, ${entTotal} entities, ${projects.length} projects, generated ${D.generated}`;
+loadSettings().then(() => { if (route.v === 'settings') vSettings(); });
+go();
+</script>
+</body>
+</html>

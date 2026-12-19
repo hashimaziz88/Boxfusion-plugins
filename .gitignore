@@ -3,3 +3,13 @@
 
 # Node dependencies installed by skills at runtime
 node_modules/
+
+# shmem local/derived files
+*.sheshadev.local.json
+*.local.json
+*.bak
+*.previous
+
+# Python bytecode
+__pycache__/
+*.pyc

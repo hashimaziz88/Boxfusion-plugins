@@ -1,5 +1,5 @@
 {
-  "description": "Claude Logger ingest hooks. Each event pipes its payload into the bundled cc_logger.py, which enriches it and forwards it to the backend named by CLAUDE_LOGGER_API_URL. Paths are resolved from the plugin install directory via ${CLAUDE_PLUGIN_ROOT}, so no machine-specific absolute path is required.",
+  "description": "Claude Logger ingest hooks. Each event pipes its payload into the bundled cc_logger.py, which enriches it and forwards it to the backend named by CLAUDE_LOGGER_API_URL. Paths are resolved from the plugin install directory via ${CLAUDE_PLUGIN_ROOT}, so no machine-specific absolute path is required. It also carries the knowledge-vault memory hooks (memory/adapters/hook.py), which do nothing unless the plugin option memory_enabled is on and run with the Python named by the plugin option python_cmd (default \"python\").",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -7,6 +7,19 @@
           {
             "type": "command",
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "prompt"
+            ],
+            "timeout": 5
           }
         ]
       }
@@ -31,6 +44,35 @@
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\""
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "post_tool"
+            ],
+            "async": true
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "observe"
+            ],
+            "async": true,
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -41,6 +83,19 @@
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\""
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "session_start"
+            ],
+            "timeout": 10
+          }
+        ]
       }
     ],
     "Stop": [
@@ -49,6 +104,66 @@
           {
             "type": "command",
             "command": "python \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-claude-logger/scripts/cc_logger.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "stop"
+            ],
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "precompact"
+            ],
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "session_end"
+            ],
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${user_config.python_cmd}",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/memory/adapters/hook.py",
+              "observe"
+            ],
+            "async": true,
+            "timeout": 5
           }
         ]
       }

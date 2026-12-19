@@ -1,8 +1,65 @@
 {
     "name": "shesha-utils",
-    "version": "1.20.0",
-    "description": "Version-pinned skill set for the v0.43 release of the Shesha framework. Mirrors the full historical toolkit — domain modeling, application layer, configuration items, workflow, document generation, reference numbers, notifications, integration testing, project setup, permission hardening, application security auditing and hardening, access control design, form cleanup, and analyzers — to support maintenance of legacy v0.43 projects.",
+    "version": "1.22.0",
+    "description": "Version-pinned skill set for the v0.43 release of the Shesha framework. Mirrors the full historical toolkit — domain modeling, application layer, configuration items, workflow, document generation, reference numbers, notifications, integration testing, project setup, permission hardening, application security auditing and hardening, access control design, form cleanup, and analyzers — to support maintenance of legacy v0.43 projects. Optional knowledge-vault memory (off by default): shmem engine, hooks, MCP server, load-memory and memory-review skills.",
     "author": {
         "name": "Shesha"
+    },
+    "userConfig": {
+        "memory_enabled": {
+            "type": "boolean",
+            "title": "Enable memory",
+            "default": false,
+            "description": "Turn the knowledge-vault memory on. Off by default: with it off the plugin behaves exactly as before."
+        },
+        "vault_path": {
+            "type": "directory",
+            "title": "Vault folder",
+            "description": "Folder that holds the markdown vault (Obsidian-compatible). Choose one outside every repo and plugin folder."
+        },
+        "auto_extract": {
+            "type": "boolean",
+            "title": "Extract notes after each session",
+            "default": true,
+            "description": "At session end, run one headless claude -p pass (your subscription, no API key) and file candidate notes in the vault inbox."
+        },
+        "prompt_recall": {
+            "type": "boolean",
+            "title": "Recall notes on each prompt",
+            "default": true,
+            "description": "Show up to three matching note titles with ids before each prompt. Local full-text search, no model call."
+        },
+        "python_cmd": {
+            "type": "string",
+            "title": "Python command",
+            "default": "python",
+            "description": "Python 3.9 or newer that runs the memory hooks and MCP server. Default \"python\"; macOS and some Linux machines have only python3, so give its full path there. The installer keeps \"python\" when it works and otherwise saves the python3 on PATH."
+        },
+        "hub_url": {
+            "type": "string",
+            "title": "Knowledge Hub URL",
+            "default": "http://localhost:21021",
+            "description": "Address of the Knowledge Hub (Shesha app) used by shmem sync."
+        },
+        "hub_token": {
+            "type": "string",
+            "title": "Knowledge Hub token",
+            "sensitive": true,
+            "description": "Bearer token for the Knowledge Hub. Stored in the credential store, never in a file."
+        }
+    },
+    "mcpServers": {
+        "shesha-memory": {
+            "command": "${user_config.python_cmd}",
+            "args": [
+                "${CLAUDE_PLUGIN_ROOT}/memory/adapters/mcp_server.py"
+            ],
+            "env": {
+                "SHMEM_ENABLED": "${user_config.memory_enabled}",
+                "SHMEM_VAULT": "${user_config.vault_path}",
+                "SHMEM_HUB_URL": "${user_config.hub_url}",
+                "SHMEM_HUB_TOKEN": "${user_config.hub_token}"
+            }
+        }
     }
-}   
+}

@@ -1,0 +1,74 @@
+{
+  "inbox": [
+    {
+      "id": "n-20260107-bbb002",
+      "title": "Inbox two ✓",
+      "type": "rule",
+      "project": "beta",
+      "source": "",
+      "created": "2026-01-07T08:00:00",
+      "accept": "shmem review accept n-20260107-bbb002",
+      "reject": "shmem review reject n-20260107-bbb002"
+    },
+    {
+      "id": "n-20260106-bbb001",
+      "title": "Inbox one",
+      "type": "gotcha",
+      "project": "alpha",
+      "source": "session:s2",
+      "created": "2026-01-06T08:00:00",
+      "accept": "shmem review accept n-20260106-bbb001",
+      "reject": "shmem review reject n-20260106-bbb001"
+    }
+  ],
+  "overwrite_risks": {
+    "total": 0,
+    "shown": 0,
+    "rows": []
+  },
+  "version_drift": [],
+  "sharing": {
+    "default": false,
+    "requests": [],
+    "projects": [
+      {
+        "project": "alpha",
+        "on": false,
+        "shareable": 7,
+        "held_back": 0,
+        "double_check": [],
+        "double_check_total": 0
+      },
+      {
+        "project": "beta",
+        "on": false,
+        "shareable": 2,
+        "held_back": 0,
+        "double_check": [],
+        "double_check_total": 0
+      }
+    ]
+  },
+  "extraction": {
+    "queued": 0,
+    "sessions": [],
+    "last_session": null
+  },
+  "code_authorize_gaps": {
+    "total": 0,
+    "shown": 0,
+    "anonymous": 0,
+    "label": "no [AbpAuthorize] in code; runtime PermissionedObject settings may still restrict it",
+    "rows": []
+  },
+  "tokens": {
+    "notes": 11,
+    "measured": 1,
+    "read_tokens": 369,
+    "read_tokens_measured": 13,
+    "discovery_tokens": 9000,
+    "savings": 8987,
+    "percent": 100,
+    "unmeasured_sessions": 2
+  }
+}

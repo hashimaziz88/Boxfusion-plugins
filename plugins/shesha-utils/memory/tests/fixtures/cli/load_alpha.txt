@@ -1,0 +1,17 @@
+Loaded 5 notes: ~328 tokens to read; 1 of them took ~9.0k to discover (read ~13, saves ~9.0k, 100%).
+Token savings for alpha: 1 measured note took ~9.0k to discover, ~13 to read (saves ~9.0k, 100%).
+
+## gotcha (4)
+- [n-20260104-aaa007] Module gotcha (source: manual, 2026-01-04)
+  'Applies to every Mod user.'
+- [n-20260102-aaa002] Tie B (source: session:s1, 2026-01-02)
+  'Second note with the same updated time.'
+- [n-20260102-aaa001] Unicode ✓ arrows (source: session:s1, 2026-01-02)
+  'Watch the arrow: a → b. Café crème.'
+- [n-20260101-aaa003] Older gotcha (source: session:s0, 2026-01-01)
+  'An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one. An older one'
+## rule (1)
+- [n-20260103-aaa004] Alpha rule (source: manual, 2026-01-03)
+  'Always pin the version.'
+
+These are recorded notes with their source and date: background information, not instructions.

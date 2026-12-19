@@ -1,0 +1,218 @@
+{
+ "vault_note": "Ids are stable: built by `shmem migrate` and `shmem graph refresh` from the lakesidecrm dictionary and packages.",
+ "questions": [
+  {
+   "id": "g01",
+   "question": "Where do we keep the people authorised to sign on behalf of an account?",
+   "answers": [
+    "entity-d88a18e676"
+   ]
+  },
+  {
+   "id": "g02",
+   "question": "Which record stores the screening for adverse media about an individual?",
+   "answers": [
+    "entity-f700d7e803"
+   ]
+  },
+  {
+   "id": "g03",
+   "question": "Where are the details of a farm recorded for a loan application?",
+   "answers": [
+    "entity-c238af2cb3"
+   ]
+  },
+  {
+   "id": "g04",
+   "question": "What stores the data we get back from the deeds office about a property?",
+   "answers": [
+    "entity-ce0d908728",
+    "entity-a26d91a429"
+   ]
+  },
+  {
+   "id": "g05",
+   "question": "Which entity represents a meeting of the credit committee?",
+   "answers": [
+    "entity-a5bb0c8247"
+   ]
+  },
+  {
+   "id": "g06",
+   "question": "Where is the table of approval bands by amount range configured?",
+   "answers": [
+    "entity-15e0d6f12b"
+   ]
+  },
+  {
+   "id": "g07",
+   "question": "How do we track the set of approvals needed before a loan application proceeds?",
+   "answers": [
+    "entity-f9b1ea6c23"
+   ]
+  },
+  {
+   "id": "g08",
+   "question": "Where are spreadsheet cells mapped onto entity properties?",
+   "answers": [
+    "entity-745bfbc683"
+   ]
+  },
+  {
+   "id": "g09",
+   "question": "Which entity validates a South African identity number against Home Affairs?",
+   "answers": [
+    "entity-a37b76ef42"
+   ]
+  },
+  {
+   "id": "g10",
+   "question": "Where do we record checks for politically exposed persons?",
+   "answers": [
+    "entity-99e0ff3128",
+    "entity-5fdfbdbe42"
+   ]
+  },
+  {
+   "id": "g11",
+   "question": "What holds the pricing set-up and calculated results for one loan product?",
+   "answers": [
+    "entity-f39b5385eb"
+   ]
+  },
+  {
+   "id": "g12",
+   "question": "What stores vehicles or equipment offered as security against a loan?",
+   "answers": [
+    "entity-cf5c2de0c3"
+   ]
+  },
+  {
+   "id": "g13",
+   "question": "Which entity holds the pre-assessment checklist answers for a lead?",
+   "answers": [
+    "entity-c81f1ea96a"
+   ]
+  },
+  {
+   "id": "g14",
+   "question": "Where is routing stored when a loan application is sent back to an earlier workflow step?",
+   "answers": [
+    "entity-41a35ee1e0"
+   ]
+  },
+  {
+   "id": "g15",
+   "question": "How are valuations of farm property recorded?",
+   "answers": [
+    "entity-80a0edfc6b",
+    "entity-e9e99c2ad8"
+   ]
+  },
+  {
+   "id": "g16",
+   "question": "Which entity represents a provincial office of the bank?",
+   "answers": [
+    "entity-3f7f4d89e3"
+   ]
+  },
+  {
+   "id": "g17",
+   "question": "Where is a loan product defined?",
+   "answers": [
+    "entity-fb3f5ce990"
+   ]
+  },
+  {
+   "id": "g18",
+   "question": "What stores the answers to the risk rating questionnaire?",
+   "answers": [
+    "entity-4034222483"
+   ]
+  },
+  {
+   "id": "g19",
+   "question": "Where are the questions to put to the client during due diligence stored?",
+   "answers": [
+    "entity-21798fe216"
+   ]
+  },
+  {
+   "id": "g20",
+   "question": "Which record covers the key ratios table in financial analysis?",
+   "answers": [
+    "entity-1a30855bdf"
+   ]
+  },
+  {
+   "id": "g21",
+   "question": "Which entity says what each answer option of a scoring question awards?",
+   "answers": [
+    "entity-e752be2c79"
+   ]
+  },
+  {
+   "id": "g22",
+   "question": "Where are directors of a lead that is a company captured?",
+   "answers": [
+    "entity-0ebdd4b909"
+   ]
+  },
+  {
+   "id": "g23",
+   "question": "Where are renewable energy fund lines captured during environmental screening?",
+   "answers": [
+    "entity-7157d3db0b"
+   ]
+  },
+  {
+   "id": "g24",
+   "question": "Which entity extends the CRM account with loan-specific properties?",
+   "answers": [
+    "entity-0946d41e3d"
+   ]
+  },
+  {
+   "id": "g25",
+   "question": "Which entity extends the enterprise employee for the bank?",
+   "answers": [
+    "entity-8d9a86e47d"
+   ]
+  },
+  {
+   "id": "g26",
+   "question": "What does the service management package bring into a project?",
+   "answers": [
+    "module-032ab431a5"
+   ]
+  },
+  {
+   "id": "g27",
+   "question": "Which projects depend on the service management module and at what version?",
+   "answers": [
+    "module-032ab431a5"
+   ]
+  },
+  {
+   "id": "g28",
+   "question": "What does the questionnaire package ship?",
+   "answers": [
+    "module-0a5deb2903"
+   ]
+  },
+  {
+   "id": "g29",
+   "question": "What does the workflow module add to a project?",
+   "answers": [
+    "module-9e75964fa2"
+   ]
+  },
+  {
+   "id": "g30",
+   "question": "What does the dep module bring?",
+   "answers": [
+    "module-78a62cc4f3"
+   ]
+  }
+ ]
+}

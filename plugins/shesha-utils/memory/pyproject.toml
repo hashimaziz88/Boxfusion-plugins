@@ -1,0 +1,15 @@
+[build-system]
+# Built by a small standard-library backend in this folder, so installing needs no download and no setuptools.
+requires = []
+build-backend = "shmem_build"
+backend-path = ["build_backend"]
+
+[project]
+name = "shmem"
+dynamic = ["version"]
+description = "Knowledge-vault memory for Shesha work: markdown you own, recall in every Claude Code session."
+requires-python = ">=3.9"
+license = { text = "Proprietary (Boxfusion)" }
+
+[project.scripts]
+shmem = "shmem.cli:main"

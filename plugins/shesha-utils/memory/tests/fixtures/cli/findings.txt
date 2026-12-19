@@ -1,0 +1,17 @@
+Inbox: 2 note(s) waiting for review
+  - [n-20260107-bbb002] rule: Inbox two ✓ (beta; source none)
+      accept: shmem review accept n-20260107-bbb002   reject: shmem review reject n-20260107-bbb002
+  - [n-20260106-bbb001] gotcha: Inbox one (alpha; source session:s2)
+      accept: shmem review accept n-20260106-bbb001   reject: shmem review reject n-20260106-bbb001
+
+Overwrite risks: 0 config item(s) are written into another module or shipped by more than one package
+
+Version drift: 0 module(s) on different versions across projects
+
+Hub sharing (off unless a project is opted in):
+  - alpha: off, 7 note(s) shareable
+  - beta: off, 2 note(s) shareable
+
+Tokens: 1 measured note took ~9.0k to discover, ~13 to read (saves ~9.0k, 100%); 2 extracted session(s) not measured (`shmem tokens backfill`)
+
+Extraction: 0 session(s) queued; last session note: none
